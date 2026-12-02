@@ -446,6 +446,114 @@
     ]
    ]
   },
+  "Furious Gladiator's Redemption": {
+   "pieces": [
+    "Furious Gladiator's Ornamented Chestguard",
+    "Furious Gladiator's Ornamented Gloves",
+    "Furious Gladiator's Ornamented Headcover",
+    "Furious Gladiator's Ornamented Legplates",
+    "Furious Gladiator's Ornamented Spaulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Increases the healing of your Holy Shock spell by 10%."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
+  "Furious Gladiator's Regalia": {
+   "pieces": [
+    "Furious Gladiator's Silk Amice",
+    "Furious Gladiator's Silk Cowl",
+    "Furious Gladiator's Silk Handguards",
+    "Furious Gladiator's Silk Raiment",
+    "Furious Gladiator's Silk Trousers"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Reduces the casting time of your Polymorph spell by 0.15 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
+  "Furious Gladiator's Thunderfist": {
+   "pieces": [
+    "Furious Gladiator's Mail Armor",
+    "Furious Gladiator's Mail Gauntlets",
+    "Furious Gladiator's Mail Helm",
+    "Furious Gladiator's Mail Leggings",
+    "Furious Gladiator's Mail Spaulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Reduces the cooldown of your Grounding Totem ability by 1.5 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
+  "Furious Gladiator's Vindication": {
+   "pieces": [
+    "Furious Gladiator's Scaled Chestpiece",
+    "Furious Gladiator's Scaled Gauntlets",
+    "Furious Gladiator's Scaled Helm",
+    "Furious Gladiator's Scaled Legguards",
+    "Furious Gladiator's Scaled Shoulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases attack power by 50."
+    ],
+    [
+     4,
+     "Reduces the cooldown of your Judgements by 1 sec."
+    ],
+    [
+     4,
+     "Increases attack power by 150."
+    ]
+   ]
+  },
   "Ornate Saronite Battlegear": {
    "pieces": [
     "Ornate Saronite Bracers",
@@ -1356,6 +1464,17 @@
   "40581": "Valorous Redemption Plate",
   "40583": "Valorous Redemption Plate",
   "40584": "Valorous Redemption Plate",
+  "40788": "Furious Gladiator's Vindication",
+  "40808": "Furious Gladiator's Vindication",
+  "40828": "Furious Gladiator's Vindication",
+  "40849": "Furious Gladiator's Vindication",
+  "40869": "Furious Gladiator's Vindication",
+  "40907": "Furious Gladiator's Redemption",
+  "40927": "Furious Gladiator's Redemption",
+  "40933": "Furious Gladiator's Redemption",
+  "40939": "Furious Gladiator's Redemption",
+  "40963": "Furious Gladiator's Redemption",
+  "41019": "Furious Gladiator's Thunderfist",
   "41347": "Savage Saronite Battlegear",
   "41348": "Savage Saronite Battlegear",
   "41349": "Savage Saronite Battlegear",
@@ -1368,6 +1487,7 @@
   "41553": "Duskweaver",
   "41554": "Duskweaver",
   "41555": "Duskweaver",
+  "41959": "Furious Gladiator's Regalia",
   "42723": "Ornate Saronite Battlegear",
   "42724": "Ornate Saronite Battlegear",
   "42725": "Ornate Saronite Battlegear",
