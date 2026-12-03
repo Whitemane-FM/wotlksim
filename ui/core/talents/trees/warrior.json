@@ -785,7 +785,7 @@
 				"maxPoints": 1,
 				"customName": "Titan's Grip",
 				"customDescription": [
-					"Allows you to equip two-handed axes, maces and swords in one hand."
+					"Allows you to equip two-handed axes, maces and swords in one hand. While wielding a two-handed weapon in either hand, your physical damage is reduced by 5%."
 				]
 			}
 		]
