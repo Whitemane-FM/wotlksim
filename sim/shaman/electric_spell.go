@@ -82,7 +82,7 @@ func (shaman *Shaman) electricSpellBonusDamage(spellCoeff float64) float64 {
 		core.TernaryFloat64(shaman.Ranged().ID == TotemOfStorms, 33, 0) +
 		core.TernaryFloat64(shaman.Ranged().ID == TotemOfTheVoid, 55, 0) +
 		core.TernaryFloat64(shaman.Ranged().ID == TotemOfAncestralGuidance, 85, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == TotemOfHex, 165, 0)
+		shaman.RelicBonus(TotemOfHex, 165)
 
 	return bonusDamage * spellCoeff // These items do not benefit from the bonus coeff from shamanism.
 }

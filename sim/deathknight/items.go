@@ -281,7 +281,7 @@ func (dk *Deathknight) sigilOfTheDarkRiderBonus() float64 {
 }
 
 func (dk *Deathknight) sigilOfAwarenessBonus() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 40207, 420, 0)
+	return dk.RelicBonus(40207, 420)
 }
 
 func (dk *Deathknight) sigilOfTheFrozenConscienceBonus() float64 {

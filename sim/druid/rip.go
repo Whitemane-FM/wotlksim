@@ -15,8 +15,8 @@ func (druid *Druid) registerRipSpell() {
 	comboPointCoeff := 93.0
 	if druid.Ranged().ID == 28372 { // Idol of Feral Shadows
 		comboPointCoeff += 7
-	} else if druid.Ranged().ID == 39757 { // Idol of Worship
-		comboPointCoeff += 21
+	} else if druid.HasRelicOrUpgrade(39757) { // Idol of Worship
+		comboPointCoeff += druid.RelicBonus(39757, 21)
 	}
 
 	druid.Rip = druid.RegisterSpell(Cat, core.SpellConfig{

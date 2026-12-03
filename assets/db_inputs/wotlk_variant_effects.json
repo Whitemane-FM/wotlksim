@@ -66,10 +66,10 @@
   "Use: Increases attack power by 1035 for 20 sec."
  ],
  "1500124": [
-  "Equip: When struck in combat has a chance of shielding you in a protective barrier which will reduce damage from each attack by 140.  Lasts 10 secs."
+  "Equip: When struck in combat has a chance of shielding you in a protective barrier which will reduce damage from each attack by 158.  Lasts 10 secs."
  ],
  "1500125": [
-  "Equip: When struck in combat has a chance of shielding you in a protective barrier which will reduce damage from each attack by 140.  Lasts 10 secs."
+  "Equip: When struck in combat has a chance of shielding you in a protective barrier which will reduce damage from each attack by 190.  Lasts 10 secs."
  ],
  "1500184": [
   "Equip: Your harmful spells have a chance to strike your enemy, dealing 1511 to 2267 shadow damage."
@@ -108,10 +108,10 @@
   "Use: Increases your armor penetration rating by 449 for 20 sec."
  ],
  "1500538": [
-  "Use: For the next 20 sec, your direct heals increase healing received by their target by up to 66.  This effect lasts 10 sec and stacks up to 5 times."
+  "Use: For the next 20 sec, your direct heals increase healing received by their target by up to 74.  This effect lasts 10 sec and stacks up to 5 times."
  ],
  "1500539": [
-  "Use: For the next 20 sec, your direct heals increase healing received by their target by up to 66.  This effect lasts 10 sec and stacks up to 5 times."
+  "Use: For the next 20 sec, your direct heals increase healing received by their target by up to 89.  This effect lasts 10 sec and stacks up to 5 times."
  ],
  "1500580": [
   "Use: Increases spell power by 444 for 20 sec."
@@ -132,7 +132,7 @@
   "Use: Increases spell power by 533 for 20 sec."
  ],
  "1500790": [
-  "Equip: Chance on melee or ranged critical strike to increase your armor penetration rating by 767 for 10 sec. (Proc chance: 10%, 57s cooldown)"
+  "Equip: Chance on melee or ranged critical strike to increase your armor penetration rating by 767 for 10 sec. (Proc chance: 10%, 50s cooldown)"
  ],
  "1500808": [
   "Use: Increases maximum health by 4649 for 15 sec. Shares cooldown with other Battlemaster's trinkets. (3 Min Cooldown)"
@@ -143,5 +143,275 @@
  "1500810": [
   "Equip: You gain 11 mana each time you heal a target with one of your spells. (250ms cooldown)",
   "Use: Grants 464 haste rating for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800001": [
+  "Equip: Reduces the mana cost of Healing Wave by 83."
+ ],
+ "1800002": [
+  "Equip: Reduces the mana cost of Healing Wave by 88."
+ ],
+ "1800003": [
+  "Equip: Reduces the mana cost of Healing Wave by 95."
+ ],
+ "1800004": [
+  "Equip: Reduces the mana cost of Healing Wave by 100."
+ ],
+ "1800005": [
+  "Equip: Reduces the mana cost of Healing Wave by 107."
+ ],
+ "1800011": [
+  "Equip: Increases periodic damage done by Rip by 22 per combo point."
+ ],
+ "1800012": [
+  "Equip: Increases periodic damage done by Rip by 24 per combo point."
+ ],
+ "1800013": [
+  "Equip: Increases periodic damage done by Rip by 25 per combo point."
+ ],
+ "1800014": [
+  "Equip: Increases periodic damage done by Rip by 27 per combo point."
+ ],
+ "1800015": [
+  "Equip: Increases periodic damage done by Rip by 28 per combo point."
+ ],
+ "1800111": [
+  "Equip: Increases the damage dealt by Crusader Strike by 83."
+ ],
+ "1800112": [
+  "Equip: Increases the damage dealt by Crusader Strike by 88."
+ ],
+ "1800113": [
+  "Equip: Increases the damage dealt by Crusader Strike by 95."
+ ],
+ "1800114": [
+  "Equip: Increases the damage dealt by Crusader Strike by 100."
+ ],
+ "1800115": [
+  "Equip: Increases the damage dealt by Crusader Strike by 107."
+ ],
+ "1800121": [
+  "Equip: Increases the base damage dealt by your Scourge Strike by 200, your Obliterate by 355, and your Death Strike by 333."
+ ],
+ "1800122": [
+  "Equip: Increases the base damage dealt by your Scourge Strike by 212, your Obliterate by 376, and your Death Strike by 353."
+ ],
+ "1800123": [
+  "Equip: Increases the base damage dealt by your Scourge Strike by 226, your Obliterate by 402, and your Death Strike by 377."
+ ],
+ "1800124": [
+  "Equip: Increases the base damage dealt by your Scourge Strike by 239, your Obliterate by 426, and your Death Strike by 399."
+ ],
+ "1800125": [
+  "Equip: Increases the base damage dealt by your Scourge Strike by 255, your Obliterate by 454, and your Death Strike by 425."
+ ],
+ "1800131": [
+  "Equip: Your spells have a chance to increase your spell power by 808 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800132": [
+  "Equip: Your spells have a chance to increase your spell power by 857 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800133": [
+  "Equip: Your spells have a chance to increase your spell power by 915 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800134": [
+  "Equip: Your spells have a chance to increase your spell power by 969 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800135": [
+  "Equip: Your spells have a chance to increase your spell power by 1033 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800141": [
+  "Equip: Your melee and ranged attacks have a chance to increase your armor penetration rating by 646 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800142": [
+  "Equip: Your melee and ranged attacks have a chance to increase your armor penetration rating by 685 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800143": [
+  "Equip: Your melee and ranged attacks have a chance to increase your armor penetration rating by 732 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800144": [
+  "Equip: Your melee and ranged attacks have a chance to increase your armor penetration rating by 775 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800145": [
+  "Equip: Your melee and ranged attacks have a chance to increase your armor penetration rating by 827 for 10 sec. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800151": [
+  "Use: Increases dodge by 480 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800152": [
+  "Use: Increases dodge by 510 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800153": [
+  "Use: Increases dodge by 544 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800154": [
+  "Use: Increases dodge by 576 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800155": [
+  "Use: Increases dodge by 615 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800161": [
+  "Equip: Your direct healing spells have a chance to place a heal over time on your target, healing 3771 over 12 sec. (Proc chance: 20%, 45s cooldown)"
+ ],
+ "1800162": [
+  "Equip: Your direct healing spells have a chance to place a heal over time on your target, healing 4001 over 12 sec. (Proc chance: 20%, 45s cooldown)"
+ ],
+ "1800163": [
+  "Equip: Your direct healing spells have a chance to place a heal over time on your target, healing 4275 over 12 sec. (Proc chance: 20%, 45s cooldown)"
+ ],
+ "1800164": [
+  "Equip: Your direct healing spells have a chance to place a heal over time on your target, healing 4525 over 12 sec. (Proc chance: 20%, 45s cooldown)"
+ ],
+ "1800165": [
+  "Equip: Your direct healing spells have a chance to place a heal over time on your target, healing 4824 over 12 sec. (Proc chance: 20%, 45s cooldown)"
+ ],
+ "1800171": [
+  "Equip: Increases spell power of Chain Lightning and Lightning Bolt by 174."
+ ],
+ "1800172": [
+  "Equip: Increases spell power of Chain Lightning and Lightning Bolt by 185."
+ ],
+ "1800173": [
+  "Equip: Increases spell power of Chain Lightning and Lightning Bolt by 197."
+ ],
+ "1800174": [
+  "Equip: Increases spell power of Chain Lightning and Lightning Bolt by 209."
+ ],
+ "1800175": [
+  "Equip: Increases spell power of Chain Lightning and Lightning Bolt by 223."
+ ],
+ "1800181": [
+  "Equip: Increases spell power of Holy Light by 149."
+ ],
+ "1800182": [
+  "Equip: Increases spell power of Holy Light by 158."
+ ],
+ "1800183": [
+  "Equip: Increases spell power of Holy Light by 169."
+ ],
+ "1800184": [
+  "Equip: Increases spell power of Holy Light by 179."
+ ],
+ "1800185": [
+  "Equip: Increases spell power of Holy Light by 190."
+ ],
+ "1800191": [
+  "Equip: Increases the spell power of your Starfire spell by 174."
+ ],
+ "1800192": [
+  "Equip: Increases the spell power of your Starfire spell by 185."
+ ],
+ "1800193": [
+  "Equip: Increases the spell power of your Starfire spell by 197."
+ ],
+ "1800194": [
+  "Equip: Increases the spell power of your Starfire spell by 209."
+ ],
+ "1800195": [
+  "Equip: Increases the spell power of your Starfire spell by 223."
+ ],
+ "1800201": [
+  "Equip: Your Storm Strike ability also grants you 63 haste rating for 6 sec."
+ ],
+ "1800202": [
+  "Equip: Your Storm Strike ability also grants you 67 haste rating for 6 sec."
+ ],
+ "1800203": [
+  "Equip: Your Storm Strike ability also grants you 72 haste rating for 6 sec."
+ ],
+ "1800204": [
+  "Equip: Your Storm Strike ability also grants you 76 haste rating for 6 sec."
+ ],
+ "1800205": [
+  "Equip: Your Storm Strike ability also grants you 81 haste rating for 6 sec."
+ ],
+ "1800211": [
+  "Equip: Increases the spell power of your Consecration spell by 149."
+ ],
+ "1800212": [
+  "Equip: Increases the spell power of your Consecration spell by 158."
+ ],
+ "1800213": [
+  "Equip: Increases the spell power of your Consecration spell by 169."
+ ],
+ "1800214": [
+  "Equip: Increases the spell power of your Consecration spell by 179."
+ ],
+ "1800215": [
+  "Equip: Increases the spell power of your Consecration spell by 190."
+ ],
+ "1800221": [
+  "Equip: Reduces the mana cost of Rejuvenation by 112."
+ ],
+ "1800222": [
+  "Equip: Reduces the mana cost of Rejuvenation by 119."
+ ],
+ "1800223": [
+  "Equip: Reduces the mana cost of Rejuvenation by 127."
+ ],
+ "1800224": [
+  "Equip: Reduces the mana cost of Rejuvenation by 134."
+ ],
+ "1800225": [
+  "Equip: Reduces the mana cost of Rejuvenation by 143."
+ ],
+ "1800251": [
+  "Equip: Your melee and ranged attacks have a chance to strike your enemy, dealing 1588 to 2381 arcane damage. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800252": [
+  "Equip: Your melee and ranged attacks have a chance to strike your enemy, dealing 1684 to 2527 arcane damage. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800253": [
+  "Equip: Your melee and ranged attacks have a chance to strike your enemy, dealing 1800 to 2700 arcane damage. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800254": [
+  "Equip: Your melee and ranged attacks have a chance to strike your enemy, dealing 1905 to 2858 arcane damage. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800255": [
+  "Equip: Your melee and ranged attacks have a chance to strike your enemy, dealing 2031 to 3047 arcane damage. (Proc chance: 15%, 45s cooldown)"
+ ],
+ "1800261": [
+  "Use: Increases parry rating by 396 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800262": [
+  "Use: Increases parry rating by 420 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800263": [
+  "Use: Increases parry rating by 449 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800264": [
+  "Use: Increases parry rating by 475 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800265": [
+  "Use: Increases parry rating by 506 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1800271": [
+  "Equip: Each time one of your spells deals periodic damage, there is a chance 832 to 1385 additional damage will be dealt. (Proc chance: 10%, 15s cooldown)"
+ ],
+ "1800272": [
+  "Equip: Each time one of your spells deals periodic damage, there is a chance 883 to 1469 additional damage will be dealt. (Proc chance: 10%, 15s cooldown)"
+ ],
+ "1800273": [
+  "Equip: Each time one of your spells deals periodic damage, there is a chance 943 to 1570 additional damage will be dealt. (Proc chance: 10%, 15s cooldown)"
+ ],
+ "1800274": [
+  "Equip: Each time one of your spells deals periodic damage, there is a chance 998 to 1662 additional damage will be dealt. (Proc chance: 10%, 15s cooldown)"
+ ],
+ "1800275": [
+  "Equip: Each time one of your spells deals periodic damage, there is a chance 1064 to 1772 additional damage will be dealt. (Proc chance: 10%, 15s cooldown)"
+ ],
+ "1800311": [
+  "Equip: Your spell critical strikes have a chance to restore 950 mana. (Proc chance: 25%, 45s cooldown)"
+ ],
+ "1800312": [
+  "Equip: Your spell critical strikes have a chance to restore 1008 mana. (Proc chance: 25%, 45s cooldown)"
+ ],
+ "1800313": [
+  "Equip: Your spell critical strikes have a chance to restore 1077 mana. (Proc chance: 25%, 45s cooldown)"
+ ],
+ "1800314": [
+  "Equip: Your spell critical strikes have a chance to restore 1140 mana. (Proc chance: 25%, 45s cooldown)"
+ ],
+ "1800315": [
+  "Equip: Your spell critical strikes have a chance to restore 1216 mana. (Proc chance: 25%, 45s cooldown)"
  ]
 }

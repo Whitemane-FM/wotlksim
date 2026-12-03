@@ -51,7 +51,9 @@ def special_effect_lines(tooltip_html):
     return lines
 
 
-EFFECT_AMOUNT = re.compile(r'(?<![\d.])(\d{2,})(?![\d.%])(?! sec)(?! min)(?! seconds)(?! minutes)(?! yards)(?! times)')
+# Not: decimals ("1.5"), percentages, durations ("45s", "10 sec"), distances and counts. A number
+# at the end of a sentence ("by 165.") is an amount.
+EFFECT_AMOUNT = re.compile(r'(?<![\d.])(\d{2,})(?!\d)(?!\.\d)(?!%)(?!s\b)(?!m\b)(?! sec)(?! min)(?! seconds)(?! minutes)(?! yards)(?! times)')
 
 
 def scale_effect_text(text, scale):

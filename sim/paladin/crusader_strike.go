@@ -9,7 +9,7 @@ import (
 
 func (paladin *Paladin) registerCrusaderStrikeSpell() {
 	bonusDmg := core.TernaryFloat64(paladin.Ranged().ID == 31033, 36, 0) + // Libram of Righteous Power
-		core.TernaryFloat64(paladin.Ranged().ID == 40191, 79, 0) // Libram of Radiance
+		paladin.RelicBonus(40191, 79) // Libram of Radiance
 
 	jowAuras := paladin.NewEnemyAuraArray(core.JudgementOfWisdomAura)
 	jolAuras := paladin.NewEnemyAuraArray(core.JudgementOfLightAura)

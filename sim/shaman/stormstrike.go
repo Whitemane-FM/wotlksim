@@ -81,9 +81,10 @@ func (shaman *Shaman) registerStormstrikeSpell() {
 		skyshatterAura = shaman.NewTemporaryStatsAura("Skyshatter 4pc AP Bonus", core.ActionID{SpellID: 38432}, stats.Stats{stats.AttackPower: 70}, time.Second*12)
 	}
 	var totemOfDuelingAura *core.Aura
-	if shaman.Ranged().ID == TotemOfDueling {
+	if shaman.HasRelicOrUpgrade(TotemOfDueling) {
+		haste := shaman.RelicBonus(TotemOfDueling, 60)
 		totemOfDuelingAura = shaman.NewTemporaryStatsAura("Essense of the Storm", core.ActionID{SpellID: 60766},
-			stats.Stats{stats.MeleeHaste: 60, stats.SpellHaste: 60}, time.Second*6)
+			stats.Stats{stats.MeleeHaste: haste, stats.SpellHaste: haste}, time.Second*6)
 	}
 
 	manaMetrics := shaman.NewManaMetrics(core.ActionID{SpellID: 51522})

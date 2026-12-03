@@ -2,6 +2,7 @@ package core
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -553,6 +554,25 @@ func (character *Character) HasGlyph(glyphID int32) bool {
 // wotlksim: an item or one of its upgrade levels / epic versions.
 func isItemOrUpgrade(equippedID int32, itemID int32) bool {
 	return equippedID == itemID || (equippedID != 0 && UpgradeBaseItemIDs[equippedID] == itemID)
+}
+
+// wotlksim: bonus of a relic (idol, libram, totem, sigil) that class code checks by item ID.
+// Returns value when the relic or one of its upgrade levels is equipped, scaled like the
+// upgrade's effect (ItemEffectScales); otherwise 0.
+func (character *Character) RelicBonus(itemID int32, value float64) float64 {
+	equippedID := character.Ranged().ID
+	if !isItemOrUpgrade(equippedID, itemID) {
+		return 0
+	}
+	if scale := ItemEffectScales[equippedID]; equippedID != itemID && scale != 0 {
+		return math.Round(value * scale)
+	}
+	return value
+}
+
+// wotlksim: whether the relic or one of its upgrade levels is equipped.
+func (character *Character) HasRelicOrUpgrade(itemID int32) bool {
+	return isItemOrUpgrade(character.Ranged().ID, itemID)
 }
 
 func (character *Character) HasTrinketEquipped(itemID int32) bool {
