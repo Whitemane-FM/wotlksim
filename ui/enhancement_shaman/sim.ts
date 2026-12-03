@@ -78,26 +78,27 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 
 	defaults: {
 		// Default equipped gear.
-		gear: Presets.P4_PRESET_WF.gear,
+		gear: Presets.P4_PRESET_FT.gear, // wotlksim: FT is the default on Whitemane
 		// Default EP weights for sorting gear in the gear picker.
-		// wotlksim: computed with the sim (p2 Ulduar gear, WF/FT, Whitemane changes; 03.12.2026).
+		// wotlksim: computed with the sim (p2 Ulduar FT gear, FT/FT, Default FT rotation, Whitemane
+		// changes; 04.12.2026). Expertise from the WF run (the p2 FT preset is already at its cap).
 		epWeights: Stats.fromMap({
-			[Stat.StatIntellect]: 1.75,
-			[Stat.StatAgility]: 1.71,
+			[Stat.StatIntellect]: 1.73,
+			[Stat.StatAgility]: 1.61,
 			[Stat.StatStrength]: 1.1,
-			[Stat.StatSpellPower]: 1.05,
+			[Stat.StatSpellPower]: 1.41,
 			[Stat.StatSpellHit]: 0, //default EP assumes cap
-			[Stat.StatSpellCrit]: 1.0,
-			[Stat.StatSpellHaste]: 0.48,
+			[Stat.StatSpellCrit]: 1.2,
+			[Stat.StatSpellHaste]: 0.43,
 			[Stat.StatAttackPower]: 1.0,
-			[Stat.StatMeleeHit]: 1.67,
-			[Stat.StatMeleeCrit]: 1.03,
-			[Stat.StatMeleeHaste]: 1.87, //haste is complicated
-			[Stat.StatArmorPenetration]: 1.37,
+			[Stat.StatMeleeHit]: 1.87,
+			[Stat.StatMeleeCrit]: 0.86,
+			[Stat.StatMeleeHaste]: 1.92, //haste is complicated
+			[Stat.StatArmorPenetration]: 0.47,
 			[Stat.StatExpertise]: 0.9,
 		}, {
-			[PseudoStat.PseudoStatMainHandDps]: 5.31,
-			[PseudoStat.PseudoStatOffHandDps]: 2.43,
+			[PseudoStat.PseudoStatMainHandDps]: 3.72,
+			[PseudoStat.PseudoStatOffHandDps]: 2.47,
 		}),
 		// Default consumes settings.
 		consumes: Presets.DefaultConsumes,
@@ -187,7 +188,8 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 		if (hasT94P) {
 			console.log("has set");
 			return Presets.ROTATION_PHASE_3.rotation.rotation!;
-		} else if (options.imbueMh == ShamanImbue.FlametongueWeapon) {
+		} else if (options.imbueMh == ShamanImbue.FlametongueWeapon || options.imbueMh == ShamanImbue.FlametongueWeaponDownrank) {
+			// wotlksim: also with the downranked Flametongue (FT/FT setup)
 			return Presets.ROTATION_FT_DEFAULT.rotation.rotation!;
 		} else {
 			return Presets.ROTATION_WF_DEFAULT.rotation.rotation!;

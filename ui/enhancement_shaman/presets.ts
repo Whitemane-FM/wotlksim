@@ -84,7 +84,7 @@ export const Phase3Talents = {
 
 export const DefaultOptions = EnhancementShamanOptions.create({
 	shield: ShamanShield.LightningShield,
-	imbueMh: ShamanImbue.WindfuryWeapon,
+	imbueMh: ShamanImbue.FlametongueWeaponDownrank, // wotlksim: FT/FT is the default on Whitemane
 	imbueOh: ShamanImbue.FlametongueWeapon,
 	syncType: ShamanSyncType.Auto,
 	totems: ShamanTotems.create({
