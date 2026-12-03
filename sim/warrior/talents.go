@@ -357,14 +357,8 @@ func (warrior *Warrior) applyTitansGrip() {
 	if !warrior.Talents.TitansGrip {
 		return
 	}
-	if !warrior.AutoAttacks.IsDualWielding {
-		return
-	}
-	if warrior.MainHand().HandType != proto.HandType_HandTypeTwoHand && warrior.OffHand().HandType != proto.HandType_HandTypeTwoHand {
-		return
-	}
-
-	// wotlksim: Whitemane: always 5% less physical damage (original: 10%).
+	// wotlksim: Whitemane: with the talent, always 5% less physical damage, whatever weapons
+	// are equipped (original: 10%, only with a two-handed weapon equipped).
 	const penalty = 0.05
 	core.MakePermanent(warrior.RegisterAura(core.Aura{
 		Label: "Titan's Grip Penalty",
