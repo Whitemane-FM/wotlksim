@@ -28,6 +28,9 @@ interface CustomTooltip {
 // versions keep the set of their base item.
 interface ItemSetTooltip {
 	name: string;
+	// The sim's set name (e.g. "Aegis Battlegear"): shared by the 10 and 25 man versions
+	// (Valorous / Conqueror's), upgrade levels and lower item level versions of the pieces.
+	simSetName?: string;
 	pieces: Array<string>;
 	bonuses: Array<[number, string]>;
 }
@@ -42,7 +45,7 @@ function getItemSet(itemId: number): ItemSetTooltip | undefined {
 		itemId > BASE_VERSION_ID_OFFSET ? itemId - BASE_VERSION_ID_OFFSET : EPIC_VARIANT_BASES.get(itemId) ?? getUpgradeChainBase(itemId);
 	const setName = SET_TOOLTIPS.items[String(baseId)];
 	const set = setName ? SET_TOOLTIPS.sets[setName] : undefined;
-	return set ? { name: setName, pieces: set.pieces, bonuses: set.bonuses } : undefined;
+	return set ? { name: setName, simSetName: itemLookup?.(itemId)?.setName || undefined, pieces: set.pieces, bonuses: set.bonuses } : undefined;
 }
 
 // A gem socket line: shows the socket icon, or the socketed gem when one is equipped.
@@ -545,6 +548,7 @@ interface ItemData {
 	unique: boolean;
 	heroic: boolean;
 	classAllowlist: Array<number>;
+	setName?: string;
 }
 
 let itemLookup: ((id: number) => ItemData | undefined) | null = null;
@@ -759,9 +763,25 @@ const isSocketLine = (line: CustomTooltip['lines'][number]) => typeof line === '
 const isSocketBonusLine = (line: CustomTooltip['lines'][number]) =>
 	typeof line === 'object' && !Array.isArray(line) && 'text' in line && line.text.startsWith('Socket Bonus:');
 
-function renderSet(set: ItemSetTooltip, equippedItemNames: Array<string>): string {
-	const equipped = new Set(equippedItemNames);
-	const count = set.pieces.filter(piece => equipped.has(piece)).length;
+// Equipped items are passed as "<sim set name>\t<item name>".
+const SET_ENTRY_SEPARATOR = '\t';
+export const setTooltipEntry = (item: { setName?: string; name: string }) => (item.setName || '') + SET_ENTRY_SEPARATOR + item.name;
+
+// Item name without its tier prefix ("Valorous", "Conqueror's", "Heroes'" ...).
+const withoutTierPrefix = (name: string) => name.replace(/^\S+\s+/, '');
+
+function renderSet(set: ItemSetTooltip, equippedEntries: Array<string>): string {
+	const entries = equippedEntries.map(entry => {
+		const sep = entry.indexOf(SET_ENTRY_SEPARATOR);
+		return sep < 0 ? { setName: '', name: entry } : { setName: entry.slice(0, sep), name: entry.slice(sep + 1) };
+	});
+	// Count like the sim: every equipped item with the same set name, whatever its version
+	// (10/25 man, upgrade level, lower item level). Without a set name: by piece name.
+	const sameSet = set.simSetName ? entries.filter(e => e.setName === set.simSetName) : entries.filter(e => set.pieces.includes(e.name));
+	const equippedNames = new Set(sameSet.map(e => e.name));
+	const equippedBaseNames = new Set(sameSet.map(e => withoutTierPrefix(e.name)));
+	const equipped = { has: (piece: string) => equippedNames.has(piece) || equippedBaseNames.has(withoutTierPrefix(piece)) };
+	const count = Math.min(sameSet.length, set.pieces.length);
 	let html = `<div style="margin-top:0.8em;color:${LINE_COLORS.yellow}">${escapeHtml(set.name)} (${count}/${set.pieces.length})</div>`;
 	html += '<div style="padding-left:0.8em">';
 	for (const piece of set.pieces) {

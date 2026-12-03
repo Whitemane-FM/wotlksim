@@ -1,4 +1,5 @@
-import { hasCustomTooltip, setCustomTooltipGems } from './custom_tooltips.js';
+import { hasCustomTooltip, setCustomTooltipGems, setTooltipEntry } from './custom_tooltips.js';
+import { BASE_VERSION_ID_OFFSET, getUpgradeChainBase } from './upgrades.js';
 import {
 	Class,
 	Consumes,
@@ -1097,6 +1098,30 @@ export class Player<SpecType extends Spec> {
 		return ep;
 	}
 
+	// wotlksim: Wowhead only counts set pieces by their own item IDs. The sim counts every
+	// piece with the same set name: 10 and 25 man versions (Valorous / Conqueror's), upgrade
+	// levels and lower item level versions. So an equipped piece of the hovered item's set is
+	// passed as the matching piece of the hovered item's version (same name without the tier
+	// prefix), and Whitemane versions as their original Wowhead item.
+	private wowheadItemIdsByName: Map<string, number> | null = null;
+	private wowheadSetPieceId(item: Item, hovered: Item): number {
+		if (!this.wowheadItemIdsByName) {
+			this.wowheadItemIdsByName = new Map();
+			for (const it of this.sim.db.getAllItems()) {
+				if (it.id < 100_000 && !this.wowheadItemIdsByName.has(it.name)) this.wowheadItemIdsByName.set(it.name, it.id);
+			}
+		}
+		const byName = this.wowheadItemIdsByName;
+		if (item.setName && item.setName === hovered.setName) {
+			const prefix = hovered.name.match(/^\S+\s+/)?.[0] ?? '';
+			const id = byName.get(prefix + item.name.replace(/^\S+\s+/, ''));
+			if (id) return id;
+		}
+		if (item.id > BASE_VERSION_ID_OFFSET) return item.id - BASE_VERSION_ID_OFFSET;
+		if (item.id >= 100_000) return byName.get(item.name) ?? getUpgradeChainBase(item.id);
+		return item.id;
+	}
+
 	setWowheadData(equippedItem: EquippedItem, elem: HTMLElement) {
 		// wotlksim: custom items use our own tooltip (see custom_tooltips.ts).
 		if (hasCustomTooltip(equippedItem.item.id)) {
@@ -1107,7 +1132,7 @@ export class Player<SpecType extends Spec> {
 				equippedItem.enchant?.name,
 				equippedItem.enchant?.stats,
 				equippedItem.meetsSocketBonus(),
-				this.gear.asArray().flatMap(ei => (ei ? [ei.item.name] : [])),
+				this.gear.asArray().flatMap(ei => (ei ? [setTooltipEntry(ei.item)] : [])),
 			);
 			return;
 		}
@@ -1124,7 +1149,7 @@ export class Player<SpecType extends Spec> {
 		if (equippedItem.enchant != null) {
 			parts.push('ench=' + equippedItem.enchant.effectId);
 		}
-		parts.push('pcs=' + this.gear.asArray().filter(ei => ei != null).map(ei => ei!.item.id).join(':'));
+		parts.push('pcs=' + this.gear.asArray().filter(ei => ei != null).map(ei => this.wowheadSetPieceId(ei!.item, equippedItem.item)).join(':'));
 
 		if (equippedItem.hasExtraSocket(isBlacksmithing)) {
 			parts.push('sock');
