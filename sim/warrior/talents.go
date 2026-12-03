@@ -357,9 +357,9 @@ func (warrior *Warrior) applyTitansGrip() {
 	if !warrior.Talents.TitansGrip {
 		return
 	}
-	// wotlksim: Whitemane: with the talent, always 10% less physical damage, whatever weapons
-	// are equipped (original: 10%, only with a two-handed weapon equipped). Test value.
-	const penalty = 0.10
+	// wotlksim: Whitemane: with the talent, always 5% less physical damage, whatever weapons
+	// are equipped (original: 10%, only with a two-handed weapon equipped).
+	const penalty = 0.05
 	core.MakePermanent(warrior.RegisterAura(core.Aura{
 		Label:    "Titan's Grip Penalty",
 		ActionID: core.ActionID{SpellID: 46917}, // shown in the results' aura list
