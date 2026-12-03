@@ -361,7 +361,8 @@ func (warrior *Warrior) applyTitansGrip() {
 	// are equipped (original: 10%, only with a two-handed weapon equipped).
 	const penalty = 0.05
 	core.MakePermanent(warrior.RegisterAura(core.Aura{
-		Label: "Titan's Grip Penalty",
+		Label:    "Titan's Grip Penalty",
+		ActionID: core.ActionID{SpellID: 46917}, // shown in the results' aura list
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
 			aura.Unit.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexPhysical] *= 1 - penalty
 		},
