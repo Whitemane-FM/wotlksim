@@ -413,5 +413,65 @@
  ],
  "1800315": [
   "Equip: Your spell critical strikes have a chance to restore 1216 mana. (Proc chance: 25%, 45s cooldown)"
+ ],
+ "1801011": [
+  "Equip: Each time you deal melee or ranged damage to an opponent, you gain 17 attack power for the next 10 sec, stacking up to 20 times."
+ ],
+ "1801012": [
+  "Equip: Each time you deal melee or ranged damage to an opponent, you gain 18 attack power for the next 10 sec, stacking up to 20 times."
+ ],
+ "1801013": [
+  "Equip: Each time you deal melee or ranged damage to an opponent, you gain 19 attack power for the next 10 sec, stacking up to 20 times."
+ ],
+ "1801014": [
+  "Equip: Each time you deal melee or ranged damage to an opponent, you gain 20 attack power for the next 10 sec, stacking up to 20 times."
+ ],
+ "1801015": [
+  "Equip: Each time you deal melee or ranged damage to an opponent, you gain 22 attack power for the next 10 sec, stacking up to 20 times."
+ ],
+ "1801021": [
+  "Equip: Each time you cast a damaging or healing spell you gain 21 spell power for the next 10 sec, stacking up to 10 times."
+ ],
+ "1801022": [
+  "Equip: Each time you cast a damaging or healing spell you gain 22 spell power for the next 10 sec, stacking up to 10 times."
+ ],
+ "1801023": [
+  "Equip: Each time you cast a damaging or healing spell you gain 24 spell power for the next 10 sec, stacking up to 10 times."
+ ],
+ "1801024": [
+  "Equip: Each time you cast a damaging or healing spell you gain 25 spell power for the next 10 sec, stacking up to 10 times."
+ ],
+ "1801025": [
+  "Equip: Each time you cast a damaging or healing spell you gain 27 spell power for the next 10 sec, stacking up to 10 times."
+ ],
+ "1801101": [
+  "Use: Increases your haste rating by 518 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1801102": [
+  "Use: Increases your haste rating by 551 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1801103": [
+  "Use: Increases your haste rating by 586 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1801104": [
+  "Use: Increases your haste rating by 620 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1801105": [
+  "Use: Increases your haste rating by 662 for 20 sec. (2 Min Cooldown)"
+ ],
+ "1801111": [
+  "Use: Instantly heal your current friendly target for 2861. (1 Min Cooldown)"
+ ],
+ "1801112": [
+  "Use: Instantly heal your current friendly target for 3042. (1 Min Cooldown)"
+ ],
+ "1801113": [
+  "Use: Instantly heal your current friendly target for 3236. (1 Min Cooldown)"
+ ],
+ "1801114": [
+  "Use: Instantly heal your current friendly target for 3421. (1 Min Cooldown)"
+ ],
+ "1801115": [
+  "Use: Instantly heal your current friendly target for 3653. (1 Min Cooldown)"
  ]
 }
