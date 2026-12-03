@@ -364,18 +364,11 @@ func (warrior *Warrior) applyTitansGrip() {
 		return
 	}
 
-	// wotlksim: no penalty in Tier 7 (phase 1), 5% from Ulduar (phase 2) on. Whitemane is at
-	// Ulduar, so the later phases (default phase 5) also use 5% instead of the original 10%.
-	var penalty float64
+	// wotlksim: Whitemane: always 5% less physical damage (original: 10%).
+	const penalty = 0.05
 	core.MakePermanent(warrior.RegisterAura(core.Aura{
 		Label: "Titan's Grip Penalty",
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
-			switch phase := sim.Options.Phase; {
-			case phase == 1:
-				penalty = 0
-			default:
-				penalty = 0.05
-			}
 			aura.Unit.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexPhysical] *= 1 - penalty
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
