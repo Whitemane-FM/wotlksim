@@ -80,23 +80,24 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 		// Default equipped gear.
 		gear: Presets.P4_PRESET_WF.gear,
 		// Default EP weights for sorting gear in the gear picker.
+		// wotlksim: computed with the sim (p2 Ulduar gear, WF/FT, Whitemane changes; 03.12.2026).
 		epWeights: Stats.fromMap({
-			[Stat.StatIntellect]: 1.48,
-			[Stat.StatAgility]: 1.59,
+			[Stat.StatIntellect]: 1.75,
+			[Stat.StatAgility]: 1.71,
 			[Stat.StatStrength]: 1.1,
-			[Stat.StatSpellPower]: 1.13,
+			[Stat.StatSpellPower]: 1.05,
 			[Stat.StatSpellHit]: 0, //default EP assumes cap
-			[Stat.StatSpellCrit]: 0.91,
-			[Stat.StatSpellHaste]: 0.37,
+			[Stat.StatSpellCrit]: 1.0,
+			[Stat.StatSpellHaste]: 0.48,
 			[Stat.StatAttackPower]: 1.0,
-			[Stat.StatMeleeHit]: 1.38,
-			[Stat.StatMeleeCrit]: 0.81,
-			[Stat.StatMeleeHaste]: 1.61, //haste is complicated
-			[Stat.StatArmorPenetration]: 0.48,
-			[Stat.StatExpertise]: 0, //default EP assumes cap
+			[Stat.StatMeleeHit]: 1.67,
+			[Stat.StatMeleeCrit]: 1.03,
+			[Stat.StatMeleeHaste]: 1.87, //haste is complicated
+			[Stat.StatArmorPenetration]: 1.37,
+			[Stat.StatExpertise]: 0.9,
 		}, {
-			[PseudoStat.PseudoStatMainHandDps]: 5.21,
-			[PseudoStat.PseudoStatOffHandDps]: 2.21,
+			[PseudoStat.PseudoStatMainHandDps]: 5.31,
+			[PseudoStat.PseudoStatOffHandDps]: 2.43,
 		}),
 		// Default consumes settings.
 		consumes: Presets.DefaultConsumes,
