@@ -446,6 +446,114 @@
     ]
    ]
   },
+  "Furious Gladiator's Earthshaker": {
+   "pieces": [
+    "Furious Gladiator's Linked Armor",
+    "Furious Gladiator's Linked Gauntlets",
+    "Furious Gladiator's Linked Helm",
+    "Furious Gladiator's Linked Leggings",
+    "Furious Gladiator's Linked Spaulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases attack power by 50."
+    ],
+    [
+     4,
+     "Reduces the cooldown of your Stormstrike ability by 2 sec."
+    ],
+    [
+     4,
+     "Increases attack power by 150."
+    ]
+   ]
+  },
+  "Furious Gladiator's Felshroud": {
+   "pieces": [
+    "Furious Gladiator's Felweave Amice",
+    "Furious Gladiator's Felweave Cowl",
+    "Furious Gladiator's Felweave Handguards",
+    "Furious Gladiator's Felweave Raiment",
+    "Furious Gladiator's Felweave Trousers"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Reduces the casting time of your Fear spell by 0.2 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
+  "Furious Gladiator's Investiture": {
+   "pieces": [
+    "Furious Gladiator's Mooncloth Gloves",
+    "Furious Gladiator's Mooncloth Hood",
+    "Furious Gladiator's Mooncloth Leggings",
+    "Furious Gladiator's Mooncloth Mantle",
+    "Furious Gladiator's Mooncloth Robe"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Reduces the duration of the Weakened Soul effect caused by your Power Word: Shield by 2 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
+  "Furious Gladiator's Raiment": {
+   "pieces": [
+    "Furious Gladiator's Satin Gloves",
+    "Furious Gladiator's Satin Hood",
+    "Furious Gladiator's Satin Leggings",
+    "Furious Gladiator's Satin Mantle",
+    "Furious Gladiator's Satin Robe"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Reduces the duration of the Weakened Soul effect caused by your Power Word: Shield by 2 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
   "Furious Gladiator's Redemption": {
    "pieces": [
     "Furious Gladiator's Ornamented Chestguard",
@@ -551,6 +659,33 @@
     [
      4,
      "Increases attack power by 150."
+    ]
+   ]
+  },
+  "Furious Gladiator's Wartide": {
+   "pieces": [
+    "Furious Gladiator's Ringmail Armor",
+    "Furious Gladiator's Ringmail Gauntlets",
+    "Furious Gladiator's Ringmail Helm",
+    "Furious Gladiator's Ringmail Leggings",
+    "Furious Gladiator's Ringmail Spaulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Reduces the cooldown of your Grounding Totem ability by 1.5 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
     ]
    ]
   },
@@ -1474,7 +1609,21 @@
   "40933": "Furious Gladiator's Redemption",
   "40939": "Furious Gladiator's Redemption",
   "40963": "Furious Gladiator's Redemption",
+  "40992": "Furious Gladiator's Wartide",
+  "40993": "Furious Gladiator's Thunderfist",
+  "41001": "Furious Gladiator's Wartide",
+  "41007": "Furious Gladiator's Thunderfist",
+  "41013": "Furious Gladiator's Wartide",
   "41019": "Furious Gladiator's Thunderfist",
+  "41027": "Furious Gladiator's Wartide",
+  "41033": "Furious Gladiator's Thunderfist",
+  "41038": "Furious Gladiator's Wartide",
+  "41044": "Furious Gladiator's Thunderfist",
+  "41081": "Furious Gladiator's Earthshaker",
+  "41137": "Furious Gladiator's Earthshaker",
+  "41151": "Furious Gladiator's Earthshaker",
+  "41199": "Furious Gladiator's Earthshaker",
+  "41211": "Furious Gladiator's Earthshaker",
   "41347": "Savage Saronite Battlegear",
   "41348": "Savage Saronite Battlegear",
   "41349": "Savage Saronite Battlegear",
@@ -1487,7 +1636,11 @@
   "41553": "Duskweaver",
   "41554": "Duskweaver",
   "41555": "Duskweaver",
+  "41859": "Furious Gladiator's Investiture",
+  "41934": "Furious Gladiator's Raiment",
   "41959": "Furious Gladiator's Regalia",
+  "41971": "Furious Gladiator's Regalia",
+  "42017": "Furious Gladiator's Felshroud",
   "42723": "Ornate Saronite Battlegear",
   "42724": "Ornate Saronite Battlegear",
   "42725": "Ornate Saronite Battlegear",
