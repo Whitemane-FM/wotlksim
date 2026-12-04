@@ -669,7 +669,7 @@ func (cat *FeralDruid) setupRotation(rotation *proto.FeralDruid_Rotation) {
 	rotation.BerserkBiteThresh = 25
 	rotation.BearWeaveType = proto.FeralDruid_Rotation_None
 
-	equipedIdol := cat.Ranged().ID
+	equipedIdol := cat.RelicBaseID()
 
 	cat.Rotation = FeralDruidRotation{
 		RotationType:       rotation.RotationType,

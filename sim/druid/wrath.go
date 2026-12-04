@@ -13,8 +13,8 @@ func (druid *Druid) registerWrathSpell() {
 	// wotlksim: Wrath has 12% higher base damage and base spell power coefficient.
 	const baseBuff = 1.12
 	spellCoeff := 0.571*baseBuff + (0.02 * float64(druid.Talents.WrathOfCenarius))
-	bonusFlatDamage := core.TernaryFloat64(druid.Ranged().ID == IdolAvenger, 25, 0) +
-		core.TernaryFloat64(druid.Ranged().ID == IdolSteadfastRenewal, 70, 0)
+	bonusFlatDamage := druid.RelicBonus(IdolAvenger, 25) +
+		druid.RelicBonus(IdolSteadfastRenewal, 70)
 
 	druid.Wrath = druid.RegisterSpell(Humanoid|Moonkin, core.SpellConfig{
 		ActionID:     core.ActionID{SpellID: 48461},

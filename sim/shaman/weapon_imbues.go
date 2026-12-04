@@ -32,9 +32,9 @@ func (shaman *Shaman) RegisterOnItemSwapWithImbue(effectID int32, procMask *core
 
 func (shaman *Shaman) newWindfuryImbueSpell(isMH bool) *core.Spell {
 	apBonus := 1250.0
-	if shaman.Ranged().ID == TotemOfTheAstralWinds {
+	if shaman.HasRelicOrUpgrade(TotemOfTheAstralWinds) {
 		apBonus += 80
-	} else if shaman.Ranged().ID == TotemOfSplintering {
+	} else if shaman.HasRelicOrUpgrade(TotemOfSplintering) {
 		apBonus += 212
 	}
 

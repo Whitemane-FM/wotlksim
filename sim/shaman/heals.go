@@ -31,10 +31,10 @@ func (shaman *Shaman) registerLesserHealingWaveSpell() {
 	hasGlyph := shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfLesserHealingWave)
 
 	bonusHeal := 0 +
-		core.TernaryFloat64(shaman.Ranged().ID == 42598, 338, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 42597, 267, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 42596, 236, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 42595, 204, 0)
+		shaman.RelicBonus(42598, 338) +
+		shaman.RelicBonus(42597, 267) +
+		shaman.RelicBonus(42596, 236) +
+		shaman.RelicBonus(42595, 204)
 
 	shaman.LesserHealingWave = shaman.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: 49276},
@@ -182,10 +182,10 @@ func (shaman *Shaman) registerHealingWaveSpell() {
 	hasGlyph := shaman.HasMajorGlyph(proto.ShamanMajorGlyph_GlyphOfLesserHealingWave)
 
 	bonusHeal := 0 +
-		core.TernaryFloat64(shaman.Ranged().ID == 42598, 338, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 42597, 267, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 42596, 236, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 42595, 204, 0)
+		shaman.RelicBonus(42598, 338) +
+		shaman.RelicBonus(42597, 267) +
+		shaman.RelicBonus(42596, 236) +
+		shaman.RelicBonus(42595, 204)
 
 	shaman.HealingWave = shaman.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: 49273},
@@ -315,12 +315,12 @@ func (shaman *Shaman) registerChainHealSpell() {
 	numHits := min(core.TernaryInt32(hasGlyph, 4, 3), int32(len(shaman.Env.Raid.AllUnits)))
 
 	bonusHeal := 0 +
-		core.TernaryFloat64(shaman.Ranged().ID == 28523, 87, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 38368, 102, 0) +
-		core.TernaryFloat64(shaman.Ranged().ID == 45114, 257, 0)
+		shaman.RelicBonus(28523, 87) +
+		shaman.RelicBonus(38368, 102) +
+		shaman.RelicBonus(45114, 257)
 
 	manaDiscount := 0 +
-		core.TernaryFloat64(shaman.Ranged().ID == 40709, 78, 0)
+		shaman.RelicBonus(40709, 78)
 
 	shaman.ChainHeal = shaman.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: 55459},

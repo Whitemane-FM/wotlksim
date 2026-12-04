@@ -10,7 +10,7 @@ import (
 const ferociousBiteDamageBonus = 1.05
 
 func (druid *Druid) registerFerociousBiteSpell() {
-	dmgPerComboPoint := 290.0 + core.TernaryFloat64(druid.Ranged().ID == 25667, 14, 0)
+	dmgPerComboPoint := 290.0 + druid.RelicBonus(25667, 14)
 
 	druid.FerociousBite = druid.RegisterSpell(Cat, core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: 48577},

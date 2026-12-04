@@ -42,7 +42,7 @@ func (shaman *Shaman) StormstrikeDebuffAura(target *core.Unit) *core.Aura {
 
 func (shaman *Shaman) newStormstrikeHitSpell(isMH bool) func(*core.Simulation, *core.Unit, *core.Spell) {
 	var flatDamageBonus float64 = 0
-	if shaman.Ranged().ID == TotemOfTheDancingFlame {
+	if shaman.HasRelicOrUpgrade(TotemOfTheDancingFlame) {
 		flatDamageBonus += 155
 	}
 

@@ -12,7 +12,7 @@ import (
 func (paladin *Paladin) registerConsecrationSpell() {
 	// TODO: Properly implement max rank consecration.
 	bonusSpellPower := 0 +
-		core.TernaryFloat64(paladin.Ranged().ID == 27917, 47*0.8, 0) +
+		paladin.RelicBonus(27917, 47*0.8) +
 		paladin.RelicBonus(40337, 141) // Libram of Resurgence
 
 	paladin.Consecration = paladin.RegisterSpell(core.SpellConfig{

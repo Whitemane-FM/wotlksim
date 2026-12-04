@@ -551,28 +551,53 @@ func (character *Character) HasGlyph(glyphID int32) bool {
 	return false
 }
 
-// wotlksim: an item or one of its upgrade levels / epic versions.
+// wotlksim: the original item ID of an upgrade level, epic version or lower item level
+// version (ID + BaseVersionIDOffset); other items keep their ID.
+func BaseItemID(id int32) int32 {
+	if id > BaseVersionIDOffset {
+		return id - BaseVersionIDOffset
+	}
+	if base := UpgradeBaseItemIDs[id]; base != 0 {
+		return base
+	}
+	return id
+}
+
+// wotlksim: an item or one of its upgrade levels / epic versions / lower item level versions.
 func isItemOrUpgrade(equippedID int32, itemID int32) bool {
-	return equippedID == itemID || (equippedID != 0 && UpgradeBaseItemIDs[equippedID] == itemID)
+	return equippedID == itemID || (equippedID != 0 && BaseItemID(equippedID) == itemID)
 }
 
 // wotlksim: bonus of a relic (idol, libram, totem, sigil) that class code checks by item ID.
-// Returns value when the relic or one of its upgrade levels is equipped, scaled like the
-// upgrade's effect (ItemEffectScales); otherwise 0.
+// Returns value when the relic or one of its other versions is equipped, scaled like that
+// version's effect (ItemEffectScales for upgrades, BaseVersionEffectScales for lower item
+// level versions); otherwise 0.
 func (character *Character) RelicBonus(itemID int32, value float64) float64 {
 	equippedID := character.Ranged().ID
 	if !isItemOrUpgrade(equippedID, itemID) {
 		return 0
 	}
-	if scale := ItemEffectScales[equippedID]; equippedID != itemID && scale != 0 {
+	if equippedID == itemID {
+		return value
+	}
+	scale := ItemEffectScales[equippedID]
+	if equippedID > BaseVersionIDOffset {
+		scale = BaseVersionEffectScales[equippedID]
+	}
+	if scale != 0 {
 		return math.Round(value * scale)
 	}
 	return value
 }
 
-// wotlksim: whether the relic or one of its upgrade levels is equipped.
+// wotlksim: whether the relic or one of its other versions is equipped.
 func (character *Character) HasRelicOrUpgrade(itemID int32) bool {
 	return isItemOrUpgrade(character.Ranged().ID, itemID)
+}
+
+// wotlksim: original item ID of the equipped relic (see BaseItemID).
+func (character *Character) RelicBaseID() int32 {
+	return BaseItemID(character.Ranged().ID)
 }
 
 func (character *Character) HasTrinketEquipped(itemID int32) bool {

@@ -277,7 +277,7 @@ func (dk *Deathknight) registerScourgelordsPlateProc() {
 }
 
 func (dk *Deathknight) sigilOfTheDarkRiderBonus() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 39208, 90, 0)
+	return dk.RelicBonus(39208, 90)
 }
 
 func (dk *Deathknight) sigilOfAwarenessBonus() float64 {
@@ -285,23 +285,23 @@ func (dk *Deathknight) sigilOfAwarenessBonus() float64 {
 }
 
 func (dk *Deathknight) sigilOfTheFrozenConscienceBonus() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 40822, 111, 0)
+	return dk.RelicBonus(40822, 111)
 }
 
 func (dk *Deathknight) sigilOfTheWildBuckBonus() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 40867, 80, 0)
+	return dk.RelicBonus(40867, 80)
 }
 
 func (dk *Deathknight) sigilOfArthriticBindingBonus() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 40875, 203, 0)
+	return dk.RelicBonus(40875, 203)
 }
 
 func (dk *Deathknight) sigilOfTheVengefulHeartDeathCoil() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 45254, 403, 0)
+	return dk.RelicBonus(45254, 403)
 }
 
 func (dk *Deathknight) sigilOfTheVengefulHeartFrostStrike() float64 {
-	return core.TernaryFloat64(dk.Ranged().ID == 45254, 218, 0) // (1 / 0.55) * 120
+	return dk.RelicBonus(45254, 218) // (1 / 0.55) * 120
 }
 
 func addEnchantEffect(id int32, effect func(core.Agent)) {

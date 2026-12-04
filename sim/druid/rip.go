@@ -13,7 +13,7 @@ func (druid *Druid) registerRipSpell() {
 		core.TernaryInt32(druid.HasSetBonus(ItemSetDreamwalkerBattlegear, 2), 2, 0)
 
 	comboPointCoeff := 93.0
-	if druid.Ranged().ID == 28372 { // Idol of Feral Shadows
+	if druid.HasRelicOrUpgrade(28372) { // Idol of Feral Shadows
 		comboPointCoeff += 7
 	} else if druid.HasRelicOrUpgrade(39757) { // Idol of Worship
 		comboPointCoeff += druid.RelicBonus(39757, 21)
