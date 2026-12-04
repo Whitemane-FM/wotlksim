@@ -199,6 +199,8 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecRetributionPaladin, {
 			Presets.PRERAID_PRESET,
 			Presets.P1_PRESET,
 			Presets.P2_PRESET,
+			Presets.P2_2SET_PRESET,
+			Presets.P2_4SET_PRESET,
 			Presets.P3_PRESET,
 			Presets.P4_PRESET,
 			Presets.P5_PRESET,
