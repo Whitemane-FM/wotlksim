@@ -66,6 +66,8 @@ func (ret *RetributionPaladin) applyWhitemaneBuffs() {
 
 	// +1% damage and +4% crit chance on everything.
 	ret.PseudoStats.DamageDealtMultiplier *= 1.01
+	// Whitemane: -4% damage (04.12.2026).
+	ret.PseudoStats.DamageDealtMultiplier *= 0.96
 	ret.AddStats(stats.Stats{stats.MeleeCrit: crit(4), stats.SpellCrit: crit(4)})
 
 	// Auto attacks: +8% damage and +5% crit chance.
