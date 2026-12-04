@@ -53,6 +53,7 @@ import {
 import { SimSettingCategories } from './sim';
 import { SimUI, SimWarning } from './sim_ui';
 import { EventID, TypedEvent } from './typed_event';
+import { APLRotation, APLRotation_Type as APLRotationType } from './proto/apl';
 
 const SAVED_GEAR_STORAGE_KEY = '__savedGear__';
 const SAVED_ROTATION_STORAGE_KEY = '__savedRotation__';
@@ -174,6 +175,9 @@ export interface Settings {
 export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 	readonly player: Player<SpecType>;
 	readonly individualConfig: IndividualSimUIConfig<SpecType>;
+
+	// wotlksim: fires when the main talent tree (spec) changes after the settings were loaded.
+	readonly specTreeChangeEmitter = new TypedEvent<void>('SpecTreeChange');
 
 	private raidSimResultsManager: RaidSimResultsManager | null;
 
@@ -361,6 +365,22 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 				const jsonStr = IndividualSimSettings.toJsonString(this.toProto());
 				window.localStorage.setItem(this.getSettingsStorageKey(), jsonStr);
 			});
+		});
+
+		// wotlksim: switching the spec (main talent tree) sets the rotation back to "Auto", so the
+		// rotation of the new spec is used right away. Registered after loading so saved settings stay.
+		let lastTree = this.player.getTalentTree();
+		this.player.talentsChangeEmitter.on(eventID => {
+			const tree = this.player.getTalentTree();
+			if (tree == lastTree) return;
+			lastTree = tree;
+			if (this.individualConfig.autoRotation && this.player.getRotationType() != APLRotationType.TypeAuto &&
+				this.individualConfig.autoRotation(this.player).priorityList.length > 0) {
+				const rotation = APLRotation.clone(this.player.aplRotation);
+				rotation.type = APLRotationType.TypeAuto;
+				this.player.setAplRotation(eventID, rotation);
+			}
+			this.specTreeChangeEmitter.emit(eventID);
 		});
 	}
 
