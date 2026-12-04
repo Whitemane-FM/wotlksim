@@ -76,7 +76,7 @@ export const UATalents = {
 
 export const DefaultOptions = ProtectionWarriorOptions.create({
 	shout: WarriorShout.WarriorShoutCommanding,
-	useShatteringThrow: false,
+	useShatteringThrow: true,
 	startingRage: 0,
 });
 

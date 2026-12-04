@@ -77,9 +77,8 @@ func (war *ProtectionWarrior) Initialize() {
 	war.RegisterShieldBlockCD()
 	war.DefensiveStanceAura.BuildPhase = core.CharacterBuildPhaseTalents
 
-	if war.Options.UseShatteringThrow {
-		war.RegisterShatteringThrowCD()
-	}
+	// wotlksim: Shattering Throw is always used, for every warrior spec.
+	war.RegisterShatteringThrowCD()
 }
 
 func (war *ProtectionWarrior) Reset(sim *core.Simulation) {

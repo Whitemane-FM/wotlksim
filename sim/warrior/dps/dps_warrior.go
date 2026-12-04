@@ -73,9 +73,8 @@ func (war *DpsWarrior) Initialize() {
 		war.RegisterRecklessnessCD()
 	}
 
-	if war.Options.UseShatteringThrow {
-		war.RegisterShatteringThrowCD()
-	}
+	// wotlksim: Shattering Throw is always used, for every warrior spec.
+	war.RegisterShatteringThrowCD()
 
 	if war.PrimaryTalentTree == warrior.FuryTree {
 		war.BerserkerStanceAura.BuildPhase = core.CharacterBuildPhaseTalents

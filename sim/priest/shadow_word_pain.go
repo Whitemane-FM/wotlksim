@@ -59,8 +59,10 @@ func (priest *Priest) registerShadowWordPainSpell() {
 
 			NumberOfTicks: 6 +
 				core.TernaryInt32(priest.HasSetBonus(ItemSetAbsolution, 2), 1, 0),
-			TickLength:          time.Second * 3,
-			AffectedByCastSpeed: priest.HasMajorGlyph(proto.PriestMajorGlyph_GlyphOfQuickPain),
+			TickLength: time.Second * 3,
+			// wotlksim: on Whitemane the Glyph of Shadow Word: Pain makes the ticks scale with haste.
+			AffectedByCastSpeed: priest.HasMajorGlyph(proto.PriestMajorGlyph_GlyphOfQuickPain) ||
+				priest.HasMajorGlyph(proto.PriestMajorGlyph_GlyphOfShadowWordPain),
 
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
 				dot.SnapshotBaseDamage = 1380/6 + 0.1833*dot.Spell.SpellPower()
