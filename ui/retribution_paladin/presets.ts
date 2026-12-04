@@ -29,7 +29,7 @@ export const P1_PRESET = PresetUtils.makePresetGear('P1 Preset', P1Gear);
 import P2Gear from './gear_sets/p2.gear.json';
 export const P2_PRESET = PresetUtils.makePresetGear('P2 Preset', P2Gear);
 import P3MaceGear from './gear_sets/p3_mace.gear.json';
-export const P3_PRESET = PresetUtils.makePresetGear('P3 Mace Preset', P3MaceGear);
+export const P3_PRESET = PresetUtils.makePresetGear('P3 Preset', P3MaceGear);
 import P4Gear from './gear_sets/p4.gear.json';
 export const P4_PRESET = PresetUtils.makePresetGear('P4 Preset', P4Gear);
 import P5Gear from './gear_sets/p5.gear.json';
