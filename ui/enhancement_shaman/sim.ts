@@ -163,6 +163,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 		// Preset rotations that the user can quickly select.
 		rotations: [
 			Presets.ROTATION_FT_DEFAULT,
+			Presets.ROTATION_P2_DOOMHAMMER_FT,
 			Presets.ROTATION_WF_DEFAULT,
 			Presets.ROTATION_PHASE_3,
 		],
@@ -191,6 +192,11 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecEnhancementShaman, {
 			return Presets.ROTATION_PHASE_3.rotation.rotation!;
 		} else if (options.imbueMh == ShamanImbue.FlametongueWeapon || options.imbueMh == ShamanImbue.FlametongueWeaponDownrank) {
 			// wotlksim: also with the downranked Flametongue (FT/FT setup)
+			const mhId = (player.getEquippedItem(ItemSlot.ItemSlotMainHand)?.item.id ?? 0) % 10_000_000;
+			if (mhId == 131004 || mhId == 315008) {
+				// Doomhammer: Lava Burst on reset proc
+				return Presets.ROTATION_P2_DOOMHAMMER_FT.rotation.rotation!;
+			}
 			return Presets.ROTATION_FT_DEFAULT.rotation.rotation!;
 		} else {
 			return Presets.ROTATION_WF_DEFAULT.rotation.rotation!;

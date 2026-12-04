@@ -49,6 +49,8 @@ export const P4_PRESET_WF = PresetUtils.makePresetGear('P4 Preset WF', P4WfGear)
 
 import DefaultFt from './apls/default_ft.apl.json';
 export const ROTATION_FT_DEFAULT = PresetUtils.makePresetAPLRotation('Default FT', DefaultFt);
+import P2DoomhammerFt from './apls/p2_doomhammer_ft.apl.json';
+export const ROTATION_P2_DOOMHAMMER_FT = PresetUtils.makePresetAPLRotation('P2 Doomhammer FT', P2DoomhammerFt);
 import DefaultWf from './apls/default_wf.apl.json';
 export const ROTATION_WF_DEFAULT = PresetUtils.makePresetAPLRotation('Default WF', DefaultWf);
 import Phase3Apl from './apls/phase_3.apl.json';
