@@ -446,6 +446,60 @@
     ]
    ]
   },
+  "Furious Gladiator's Battlegear": {
+   "pieces": [
+    "Furious Gladiator's Plate Chestpiece",
+    "Furious Gladiator's Plate Gauntlets",
+    "Furious Gladiator's Plate Helm",
+    "Furious Gladiator's Plate Legguards",
+    "Furious Gladiator's Plate Shoulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases attack power by 50."
+    ],
+    [
+     4,
+     "Reduces the cooldown of your Intercept ability by 5 sec."
+    ],
+    [
+     4,
+     "Increases attack power by 150."
+    ]
+   ]
+  },
+  "Furious Gladiator's Desecration": {
+   "pieces": [
+    "Furious Gladiator's Dreadplate Chestpiece",
+    "Furious Gladiator's Dreadplate Gauntlets",
+    "Furious Gladiator's Dreadplate Helm",
+    "Furious Gladiator's Dreadplate Legguards",
+    "Furious Gladiator's Dreadplate Shoulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases attack power by 50."
+    ],
+    [
+     4,
+     "Whenever you are struck by a movement-impairing effect you will generate 15 runic power over 5 sec."
+    ],
+    [
+     4,
+     "Increases attack power by 150."
+    ]
+   ]
+  },
   "Furious Gladiator's Earthshaker": {
    "pieces": [
     "Furious Gladiator's Linked Armor",
@@ -527,6 +581,33 @@
     ]
    ]
   },
+  "Furious Gladiator's Pursuit": {
+   "pieces": [
+    "Furious Gladiator's Chain Armor",
+    "Furious Gladiator's Chain Gauntlets",
+    "Furious Gladiator's Chain Helm",
+    "Furious Gladiator's Chain Leggings",
+    "Furious Gladiator's Chain Spaulders"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases attack power by 50."
+    ],
+    [
+     4,
+     "Reduces the cooldown of your Traps by 2 seconds."
+    ],
+    [
+     4,
+     "Increases attack power by 150."
+    ]
+   ]
+  },
   "Furious Gladiator's Raiment": {
    "pieces": [
     "Furious Gladiator's Satin Gloves",
@@ -581,6 +662,33 @@
     ]
    ]
   },
+  "Furious Gladiator's Refuge": {
+   "pieces": [
+    "Furious Gladiator's Kodohide Gloves",
+    "Furious Gladiator's Kodohide Helm",
+    "Furious Gladiator's Kodohide Legguards",
+    "Furious Gladiator's Kodohide Spaulders",
+    "Furious Gladiator's Kodohide Robes"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Reduces the cooldown of your Swiftmend ability by 2 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
   "Furious Gladiator's Regalia": {
    "pieces": [
     "Furious Gladiator's Silk Amice",
@@ -608,6 +716,33 @@
     ]
    ]
   },
+  "Furious Gladiator's Sanctuary": {
+   "pieces": [
+    "Furious Gladiator's Dragonhide Gloves",
+    "Furious Gladiator's Dragonhide Helm",
+    "Furious Gladiator's Dragonhide Legguards",
+    "Furious Gladiator's Dragonhide Spaulders",
+    "Furious Gladiator's Dragonhide Robes"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases attack power by 50."
+    ],
+    [
+     4,
+     "Increases your movement speed by 15% while in Bear Form, Cat Form, or Travel Form. \u00a0Only active outdoors."
+    ],
+    [
+     4,
+     "Increases attack power by 150."
+    ]
+   ]
+  },
   "Furious Gladiator's Thunderfist": {
    "pieces": [
     "Furious Gladiator's Mail Armor",
@@ -632,6 +767,33 @@
     [
      4,
      "Increases spell power by 88."
+    ]
+   ]
+  },
+  "Furious Gladiator's Vestments": {
+   "pieces": [
+    "Furious Gladiator's Leather Gloves",
+    "Furious Gladiator's Leather Helm",
+    "Furious Gladiator's Leather Legguards",
+    "Furious Gladiator's Leather Spaulders",
+    "Furious Gladiator's Leather Tunic"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases attack power by 50."
+    ],
+    [
+     4,
+     "Increases your maximum Energy by 10."
+    ],
+    [
+     4,
+     "Increases attack power by 150."
     ]
    ]
   },
@@ -682,6 +844,33 @@
     [
      4,
      "Reduces the cooldown of your Grounding Totem ability by 1.5 sec."
+    ],
+    [
+     4,
+     "Increases spell power by 88."
+    ]
+   ]
+  },
+  "Furious Gladiator's Wildhide": {
+   "pieces": [
+    "Furious Gladiator's Wyrmhide Gloves",
+    "Furious Gladiator's Wyrmhide Helm",
+    "Furious Gladiator's Wyrmhide Legguards",
+    "Furious Gladiator's Wyrmhide Spaulders",
+    "Furious Gladiator's Wyrmhide Robes"
+   ],
+   "bonuses": [
+    [
+     2,
+     "+100 resilience rating."
+    ],
+    [
+     2,
+     "Increases spell power by 29."
+    ],
+    [
+     4,
+     "Your Wrath casts have a chance to reduce the cast time on your next Starfire by 1.5 sec. (Proc chance: 15%, 15s cooldown)"
     ],
     [
      4,
@@ -1599,10 +1788,20 @@
   "40581": "Valorous Redemption Plate",
   "40583": "Valorous Redemption Plate",
   "40584": "Valorous Redemption Plate",
+  "40787": "Furious Gladiator's Desecration",
   "40788": "Furious Gladiator's Vindication",
+  "40789": "Furious Gladiator's Battlegear",
+  "40807": "Furious Gladiator's Battlegear",
   "40808": "Furious Gladiator's Vindication",
+  "40809": "Furious Gladiator's Desecration",
+  "40826": "Furious Gladiator's Battlegear",
+  "40827": "Furious Gladiator's Desecration",
   "40828": "Furious Gladiator's Vindication",
+  "40847": "Furious Gladiator's Battlegear",
+  "40848": "Furious Gladiator's Desecration",
   "40849": "Furious Gladiator's Vindication",
+  "40866": "Furious Gladiator's Battlegear",
+  "40868": "Furious Gladiator's Desecration",
   "40869": "Furious Gladiator's Vindication",
   "40907": "Furious Gladiator's Redemption",
   "40927": "Furious Gladiator's Redemption",
@@ -1620,10 +1819,25 @@
   "41038": "Furious Gladiator's Wartide",
   "41044": "Furious Gladiator's Thunderfist",
   "41081": "Furious Gladiator's Earthshaker",
+  "41087": "Furious Gladiator's Pursuit",
   "41137": "Furious Gladiator's Earthshaker",
+  "41143": "Furious Gladiator's Pursuit",
   "41151": "Furious Gladiator's Earthshaker",
+  "41157": "Furious Gladiator's Pursuit",
   "41199": "Furious Gladiator's Earthshaker",
+  "41205": "Furious Gladiator's Pursuit",
   "41211": "Furious Gladiator's Earthshaker",
+  "41217": "Furious Gladiator's Pursuit",
+  "41275": "Furious Gladiator's Refuge",
+  "41281": "Furious Gladiator's Wildhide",
+  "41287": "Furious Gladiator's Refuge",
+  "41293": "Furious Gladiator's Wildhide",
+  "41298": "Furious Gladiator's Refuge",
+  "41304": "Furious Gladiator's Wildhide",
+  "41310": "Furious Gladiator's Refuge",
+  "41316": "Furious Gladiator's Wildhide",
+  "41321": "Furious Gladiator's Refuge",
+  "41327": "Furious Gladiator's Wildhide",
   "41347": "Savage Saronite Battlegear",
   "41348": "Savage Saronite Battlegear",
   "41349": "Savage Saronite Battlegear",
@@ -1636,10 +1850,35 @@
   "41553": "Duskweaver",
   "41554": "Duskweaver",
   "41555": "Duskweaver",
+  "41650": "Furious Gladiator's Vestments",
+  "41655": "Furious Gladiator's Vestments",
+  "41661": "Furious Gladiator's Sanctuary",
+  "41667": "Furious Gladiator's Sanctuary",
+  "41672": "Furious Gladiator's Vestments",
+  "41678": "Furious Gladiator's Sanctuary",
+  "41683": "Furious Gladiator's Vestments",
+  "41715": "Furious Gladiator's Sanctuary",
+  "41767": "Furious Gladiator's Vestments",
+  "41773": "Furious Gladiator's Sanctuary",
+  "41854": "Furious Gladiator's Investiture",
   "41859": "Furious Gladiator's Investiture",
+  "41864": "Furious Gladiator's Investiture",
+  "41869": "Furious Gladiator's Investiture",
+  "41874": "Furious Gladiator's Investiture",
+  "41915": "Furious Gladiator's Raiment",
+  "41921": "Furious Gladiator's Raiment",
+  "41927": "Furious Gladiator's Raiment",
   "41934": "Furious Gladiator's Raiment",
+  "41940": "Furious Gladiator's Raiment",
+  "41946": "Furious Gladiator's Regalia",
+  "41953": "Furious Gladiator's Regalia",
   "41959": "Furious Gladiator's Regalia",
+  "41965": "Furious Gladiator's Regalia",
   "41971": "Furious Gladiator's Regalia",
+  "41993": "Furious Gladiator's Felshroud",
+  "41998": "Furious Gladiator's Felshroud",
+  "42005": "Furious Gladiator's Felshroud",
+  "42011": "Furious Gladiator's Felshroud",
   "42017": "Furious Gladiator's Felshroud",
   "42723": "Ornate Saronite Battlegear",
   "42724": "Ornate Saronite Battlegear",
