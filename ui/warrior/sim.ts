@@ -118,7 +118,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecWarrior, {
 			stoneskinTotem: TristateEffect.TristateEffectImproved,
 		}),
 		partyBuffs: PartyBuffs.create({
-			heroicPresence: false,
+			heroicPresence: true,
 		}),
 		individualBuffs: IndividualBuffs.create({
 			blessingOfKings: true,

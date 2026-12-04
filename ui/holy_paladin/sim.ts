@@ -93,6 +93,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecHolyPaladin, {
 			shadowProtection: true,
 		}),
 		partyBuffs: PartyBuffs.create({
+		heroicPresence: true,
 		}),
 		individualBuffs: IndividualBuffs.create({
 			blessingOfKings: true,

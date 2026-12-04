@@ -113,6 +113,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecElementalShaman, {
 			wrathOfAirTotem: true,
 		}),
 		partyBuffs: PartyBuffs.create({
+		heroicPresence: true,
 		}),
 		individualBuffs: IndividualBuffs.create({
 			blessingOfKings: true,

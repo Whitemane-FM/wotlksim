@@ -113,7 +113,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecDeathknight, {
 			powerWordFortitude: TristateEffect.TristateEffectImproved,
 		}),
 		partyBuffs: PartyBuffs.create({
-			heroicPresence: false,
+			heroicPresence: true,
 		}),
 		individualBuffs: IndividualBuffs.create({
 			blessingOfKings: true,

@@ -81,7 +81,9 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecWarlock, {
 		// Default buffs and debuffs settings.
 		raidBuffs: Presets.DefaultRaidBuffs,
 
-		partyBuffs: PartyBuffs.create({}),
+		partyBuffs: PartyBuffs.create({
+			heroicPresence: true,
+		}),
 
 		individualBuffs: Presets.DefaultIndividualBuffs,
 

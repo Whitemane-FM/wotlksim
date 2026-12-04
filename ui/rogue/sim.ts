@@ -226,6 +226,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecRogue, {
 			sanctifiedRetribution: true,
 		}),
 		partyBuffs: PartyBuffs.create({
+			heroicPresence: true,
 		}),
 		individualBuffs: IndividualBuffs.create({
 			blessingOfKings: true,

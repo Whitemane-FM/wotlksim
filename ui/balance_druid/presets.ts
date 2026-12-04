@@ -148,7 +148,7 @@ export const DefaultIndividualBuffs = IndividualBuffs.create({
 });
 
 export const DefaultPartyBuffs = PartyBuffs.create({
-	heroicPresence: false,
+	heroicPresence: true,
 });
 
 export const DefaultDebuffs = Debuffs.create({

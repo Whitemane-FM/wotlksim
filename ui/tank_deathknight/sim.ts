@@ -137,6 +137,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecTankDeathknight, {
 			stoneskinTotem: TristateEffect.TristateEffectImproved,
 		}),
 		partyBuffs: PartyBuffs.create({
+		heroicPresence: true,
 		}),
 		individualBuffs: IndividualBuffs.create({
 			blessingOfKings: true,

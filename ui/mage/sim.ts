@@ -95,6 +95,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecMage, {
 			arcaneBrilliance: true,
 		}),
 		partyBuffs: PartyBuffs.create({
+			heroicPresence: true,
 			manaTideTotems: 1,
 		}),
 		individualBuffs: IndividualBuffs.create({

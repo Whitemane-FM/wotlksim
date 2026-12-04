@@ -191,6 +191,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecHunter, {
 			moonkinAura: TristateEffect.TristateEffectImproved,
 		}),
 		partyBuffs: PartyBuffs.create({
+		heroicPresence: true,
 		}),
 		individualBuffs: IndividualBuffs.create({
 			blessingOfKings: true,

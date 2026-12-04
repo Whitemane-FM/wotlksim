@@ -83,7 +83,9 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecSmitePriest, {
 		specOptions: Presets.DefaultOptions,
 		// Default raid/party buffs settings.
 		raidBuffs: Presets.DefaultRaidBuffs,
-		partyBuffs: PartyBuffs.create({}),
+		partyBuffs: PartyBuffs.create({
+			heroicPresence: true,
+		}),
 		individualBuffs: Presets.DefaultIndividualBuffs,
 		debuffs: Presets.DefaultDebuffs,
 	},
