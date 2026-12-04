@@ -52,7 +52,7 @@ export const StandardTalents = {
 		glyphs: Glyphs.create({
 			major1: MajorGlyph.GlyphOfShadow,
 			major2: MajorGlyph.GlyphOfMindFlay,
-			major3: MajorGlyph.GlyphOfDispersion,
+			major3: MajorGlyph.GlyphOfShadowWordPain,
 			minor1: MinorGlyph.GlyphOfFortitude,
 			minor2: MinorGlyph.GlyphOfShadowProtection,
 			minor3: MinorGlyph.GlyphOfShadowfiend,
@@ -67,7 +67,7 @@ export const EnlightenmentTalents = {
 		glyphs: Glyphs.create({
 			major1: MajorGlyph.GlyphOfShadow,
 			major2: MajorGlyph.GlyphOfMindFlay,
-			major3: MajorGlyph.GlyphOfShadowWordDeath,
+			major3: MajorGlyph.GlyphOfShadowWordPain,
 			minor1: MinorGlyph.GlyphOfFortitude,
 			minor2: MinorGlyph.GlyphOfShadowProtection,
 			minor3: MinorGlyph.GlyphOfShadowfiend,
