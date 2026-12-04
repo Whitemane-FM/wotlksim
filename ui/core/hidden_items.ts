@@ -9,4 +9,7 @@ export const HIDDEN_ITEM_IDS = new Set<number>([
 	315015, // Priest, upgrade 2/2
 	315016, // Druid, upgrade 2/2
 	315003, // Mage, upgrade 2/2
+	// Warglaive of Azzinoth, Whitemane version (ilvl 245, Rogue)
+	131001, // Main Hand
+	131002, // Off Hand
 ]);
