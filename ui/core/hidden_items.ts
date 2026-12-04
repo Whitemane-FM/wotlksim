@@ -12,4 +12,10 @@ export const HIDDEN_ITEM_IDS = new Set<number>([
 	// Warglaive of Azzinoth, Whitemane version (ilvl 245, Rogue)
 	131001, // Main Hand
 	131002, // Off Hand
+	// Whitemane custom legendaries from the client cache (04.12.2026)
+	130023, // Atiesh (Mage version)
+	130025, // Atiesh (Priest version)
+	130026, // Atiesh (Druid version)
+	130043, // Thori'dal, the Stars' Fury (232)
+	132003, // Thunderfury (264)
 ]);
