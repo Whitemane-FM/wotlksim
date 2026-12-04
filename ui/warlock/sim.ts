@@ -13,6 +13,8 @@ import {
 } from '../core/proto/apl.js';
 
 import { Stats } from '../core/proto_utils/stats.js';
+import { TypedEvent } from '../core/typed_event.js';
+import { Warlock_Options_Summon as Summon } from '../core/proto/warlock.js';
 import { Player } from '../core/player.js';
 import { getSpecIcon } from '../core/proto_utils/utils.js';
 import { IndividualSimUI, registerSpecConfig } from '../core/individual_sim_ui.js';
@@ -283,5 +285,20 @@ export class WarlockSimUI extends IndividualSimUI<Spec.SpecWarlock> {
 
 		// wotlksim: generic EP-based "Suggest Gems" button, respecting the 17% spell hit cap
 		new EPGemOptimizer(this, { requiredStat: Stat.StatSpellPower, spellHitCapPercent: 17 });
+
+		// wotlksim: switching the spec (most talent points) also switches the pet:
+		// Affliction -> Felhunter, Demonology -> Felguard, Destruction -> Imp.
+		const petForTree = [Summon.Felhunter, Summon.Felguard, Summon.Imp];
+		let lastTree = player.getTalentTree();
+		player.talentsChangeEmitter.on(() => {
+			const tree = player.getTalentTree();
+			if (tree == lastTree) return;
+			lastTree = tree;
+			const pet = petForTree[tree];
+			const options = player.getSpecOptions();
+			if (pet !== undefined && options.summon != pet) {
+				player.setSpecOptions(TypedEvent.nextEventID(), { ...options, summon: pet });
+			}
+		});
 	}
 }
