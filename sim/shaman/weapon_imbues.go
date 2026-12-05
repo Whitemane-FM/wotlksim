@@ -219,6 +219,10 @@ func (shaman *Shaman) RegisterFlametongueImbue(procMask core.ProcMask, isDownran
 			if !result.Landed() || !spell.ProcMask.Matches(procMask) {
 				return
 			}
+			// wotlksim: log comparison 05.12.: -4% proc chance (about 255 instead of 266 procs).
+			if sim.RandomFloat("Flametongue Imbue") >= 0.96 {
+				return
+			}
 
 			if spell.IsMH() {
 				mhSpell.Cast(sim, result.Target)

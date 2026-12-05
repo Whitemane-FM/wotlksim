@@ -57,12 +57,12 @@ func NewEnhancementShaman(character *core.Character, options *proto.Player) *Enh
 	enh.AutoAttacks.MHConfig().BonusCritRating -= 6 * core.CritRatingPerCritChance
 	enh.AutoAttacks.OHConfig().BonusCritRating -= 6 * core.CritRatingPerCritChance
 
-	// wotlksim: log comparison 05.12.: Flametongue -6% damage and -4% crit,
+	// wotlksim: log comparison 05.12.: Flametongue -6% and -1% damage and -4% crit,
 	// Lightning Shield (Static Shock) -10% damage.
 	enh.OnSpellRegistered(func(spell *core.Spell) {
 		switch spell.SpellID {
 		case 58790, 58789:
-			spell.DamageMultiplier *= 0.94
+			spell.DamageMultiplier *= 0.94 * 0.99
 			spell.BonusCritRating -= 4 * core.CritRatingPerCritChance
 		case 49279:
 			spell.DamageMultiplier *= 0.9

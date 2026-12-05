@@ -59,7 +59,8 @@ func (fireElemental *FireElemental) registerFireNova() {
 			},
 		},
 
-		DamageMultiplier: 1,
+		// wotlksim: log comparison 05.12.: -7% Fire Nova damage for Enhancement shamans.
+		DamageMultiplier: core.TernaryFloat64(fireElemental.shamanOwner.Talents.Stormstrike, 0.93, 1),
 		CritMultiplier:   fireElemental.DefaultSpellCritMultiplier(),
 		ThreatMultiplier: 1,
 
