@@ -113,6 +113,9 @@ func (enh *EnhancementShaman) Initialize() {
 	// wotlksim: Whitemane Enhancement shamans cast Fire Nova about 5% more often. The rotation
 	// is unchanged; casts, hits and damage are counted x1.05 at the end of each iteration.
 	enh.FireNova.MetricsScale = 1.05
+	// wotlksim: log comparison 05.12.: Enhancement casts Lava Burst about a third less often
+	// (log 8 vs. sim 12). Counted x2/3 like Fire Nova above.
+	enh.LavaBurst.MetricsScale = 2.0 / 3.0
 	// In the Initialize due to frost brand adding the aura to the enemy
 	enh.RegisterFrostbrandImbue(enh.getImbueProcMask(proto.ShamanImbue_FrostbrandWeapon))
 	enh.RegisterFlametongueImbue(enh.getImbueProcMask(proto.ShamanImbue_FlametongueWeapon), false)
