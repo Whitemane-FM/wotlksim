@@ -24,6 +24,8 @@ import PreraidAssassinationGear from './gear_sets/preraid_assassination.gear.jso
 export const PRERAID_PRESET_ASSASSINATION = PresetUtils.makePresetGear('PreRaid Assassination', PreraidAssassinationGear, { talentTree: 0 });
 import P1AssassinationGear from './gear_sets/p1_assassination.gear.json';
 export const P1_PRESET_ASSASSINATION = PresetUtils.makePresetGear('P1 Assassination', P1AssassinationGear, { talentTree: 0 });
+import P1AssassinationAltGear from './gear_sets/p1_assassination_alt.gear.json';
+export const P1_PRESET_ASSASSINATION_ALT = PresetUtils.makePresetGear('P1 Alternative', P1AssassinationAltGear, { talentTree: 0 });
 import P2AssassinationGear from './gear_sets/p2_assassination.gear.json';
 export const P2_PRESET_ASSASSINATION = PresetUtils.makePresetGear('P2 Assassination', P2AssassinationGear, { talentTree: 0 });
 import P3AssassinationGear from './gear_sets/p3_assassination.gear.json';
