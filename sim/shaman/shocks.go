@@ -83,30 +83,31 @@ func (shaman *Shaman) registerFlameShockSpell(shockTimer *core.Timer) {
 
 	// wotlksim custom: Doomhammer. Flame Shock ticks have a 20% chance to reset
 	// Lava Burst's cooldown and make the next Lava Burst instant.
-	var doomhammerAura *core.Aura
-	if id := shaman.MainHand().ID; id == DoomhammerID || id == Doomhammer2ID {
-		var gainedAt time.Duration
-		doomhammerAura = shaman.RegisterAura(core.Aura{
-			Label:    "Doomhammer",
-			ActionID: core.ActionID{ItemID: DoomhammerID},
-			Duration: core.NeverExpires,
-			OnGain: func(aura *core.Aura, sim *core.Simulation) {
-				gainedAt = sim.CurrentTime
-				shaman.LavaBurst.CD.Reset()
-				shaman.LavaBurst.CastTimeMultiplier -= 1
-			},
-			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-				shaman.LavaBurst.CastTimeMultiplier += 1
-			},
-			OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
-				// Only a Lava Burst started after the proc uses it up. A proc during a
-				// Lava Burst cast keeps the instant cast for the next one.
-				if spell == shaman.LavaBurst && sim.CurrentTime-spell.CurCast.CastTime >= gainedAt {
-					aura.Deactivate(sim)
-				}
-			},
-		})
-	}
+	// The aura is registered for every shaman so APL conditions on it stay valid
+	// (false) without the weapon; it only procs with Doomhammer in the main hand.
+	id := shaman.MainHand().ID
+	hasDoomhammer := id == DoomhammerID || id == Doomhammer2ID
+	var gainedAt time.Duration
+	doomhammerAura := shaman.RegisterAura(core.Aura{
+		Label:    "Doomhammer",
+		ActionID: core.ActionID{ItemID: DoomhammerID},
+		Duration: core.NeverExpires,
+		OnGain: func(aura *core.Aura, sim *core.Simulation) {
+			gainedAt = sim.CurrentTime
+			shaman.LavaBurst.CD.Reset()
+			shaman.LavaBurst.CastTimeMultiplier -= 1
+		},
+		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+			shaman.LavaBurst.CastTimeMultiplier += 1
+		},
+		OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
+			// Only a Lava Burst started after the proc uses it up. A proc during a
+			// Lava Burst cast keeps the instant cast for the next one.
+			if spell == shaman.LavaBurst && sim.CurrentTime-spell.CurCast.CastTime >= gainedAt {
+				aura.Deactivate(sim)
+			}
+		},
+	})
 
 	config.Dot = core.DotConfig{
 		Aura: core.Aura{
@@ -132,7 +133,7 @@ func (shaman *Shaman) registerFlameShockSpell(shockTimer *core.Timer) {
 		},
 		OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 			dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeSnapshotCrit)
-			if doomhammerAura != nil && sim.RandomFloat("Doomhammer") < 0.2 {
+			if hasDoomhammer && sim.RandomFloat("Doomhammer") < 0.2 {
 				if doomhammerAura.IsActive() {
 					shaman.LavaBurst.CD.Reset()
 				} else {
