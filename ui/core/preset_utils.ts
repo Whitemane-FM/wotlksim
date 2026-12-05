@@ -5,6 +5,7 @@ import {
 import {
 	EquipmentSpec,
     Faction,
+    Profession,
     Spec,
 } from './proto/common';
 import {
@@ -24,6 +25,8 @@ export interface PresetGear {
 	gear: EquipmentSpec;
 	tooltip?: string;
 	enableWhen?: (obj: Player<any>) => boolean;
+	// wotlksim: professions to select when this preset is loaded
+	professions?: Array<Profession>;
 }
 
 export interface PresetRotation {
@@ -38,6 +41,7 @@ export interface PresetGearOptions {
     talentTrees?: Array<number>,
     faction?: Faction,
     customCondition?: (player: Player<any>) => boolean,
+    professions?: Array<Profession>,
 
     tooltip?: string,
 }
@@ -70,6 +74,7 @@ function makePresetGearHelper(name: string, gear: EquipmentSpec, options: Preset
         name: name,
         tooltip: options.tooltip || Tooltips.BASIC_BIS_DISCLAIMER,
         gear: gear,
+        professions: options.professions,
         enableWhen: conditions.length > 0
             ? (player: Player<any>) => conditions.every(cond => cond(player))
             : undefined,

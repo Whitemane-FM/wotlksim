@@ -62,6 +62,13 @@ export class GearTab extends SimTab {
 				TypedEvent.freezeAllAndDo(() => {
 					player.setGear(eventID, this.simUI.sim.db.lookupEquipmentSpec(newSavedGear.gear || EquipmentSpec.create()));
 					player.setBonusStats(eventID, Stats.fromProto(newSavedGear.bonusStatsStats || UnitStats.create()));
+					// wotlksim: presets can also select the professions (e.g. Tailoring for Lightweave)
+					const newSpec = this.simUI.sim.db.lookupEquipmentSpec(newSavedGear.gear || EquipmentSpec.create()).asSpec();
+					const preset = this.simUI.individualConfig.presets.gear.find(p => p.professions
+						&& EquipmentSpec.equals(this.simUI.sim.db.lookupEquipmentSpec(p.gear).asSpec(), newSpec));
+					if (preset?.professions) {
+						player.setProfessions(eventID, preset.professions);
+					}
 				});
 			},
 			changeEmitters: [this.simUI.player.changeEmitter],
