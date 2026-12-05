@@ -60,6 +60,8 @@ func (shaman *Shaman) NewSpiritWolf(index int) *SpiritWolf {
 		},
 		AutoSwingMelee: true,
 	})
+	// wotlksim: Whitemane -20% Spirit Wolf damage (log comparison 05.12.).
+	spiritWolf.AutoAttacks.MHConfig().DamageMultiplier *= 0.8
 
 	spiritWolf.AddStatDependency(stats.Strength, stats.AttackPower, 2)
 	spiritWolf.AddStatDependency(stats.Agility, stats.MeleeCrit, core.CritRatingPerCritChance/83.3)

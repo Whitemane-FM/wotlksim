@@ -50,9 +50,24 @@ func NewEnhancementShaman(character *core.Character, options *proto.Player) *Enh
 		AutoSwingMelee: true,
 	})
 
-	// wotlksim: Whitemane +6% auto attack damage for Enhancement shamans.
-	enh.AutoAttacks.MHConfig().DamageMultiplier *= 1.06
-	enh.AutoAttacks.OHConfig().DamageMultiplier *= 1.06
+	// wotlksim: Whitemane +6% auto attack damage for Enhancement shamans,
+	// then -2% damage and -6% crit (log comparison 05.12.).
+	enh.AutoAttacks.MHConfig().DamageMultiplier *= 1.06 * 0.98
+	enh.AutoAttacks.OHConfig().DamageMultiplier *= 1.06 * 0.98
+	enh.AutoAttacks.MHConfig().BonusCritRating -= 6 * core.CritRatingPerCritChance
+	enh.AutoAttacks.OHConfig().BonusCritRating -= 6 * core.CritRatingPerCritChance
+
+	// wotlksim: log comparison 05.12.: Flametongue -6% damage and -4% crit,
+	// Lightning Shield (Static Shock) -10% damage.
+	enh.OnSpellRegistered(func(spell *core.Spell) {
+		switch spell.SpellID {
+		case 58790, 58789:
+			spell.DamageMultiplier *= 0.94
+			spell.BonusCritRating -= 4 * core.CritRatingPerCritChance
+		case 49279:
+			spell.DamageMultiplier *= 0.9
+		}
+	})
 
 	enh.ApplySyncType(enhOptions.Options.SyncType)
 	enh.ApplyFlametongueImbue(enh.getImbueProcMask(proto.ShamanImbue_FlametongueWeapon), false)
