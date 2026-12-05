@@ -34,6 +34,8 @@ import P1Gear from './gear_sets/p1.gear.json';
 export const P1_PRESET = PresetUtils.makePresetGear('P1 Preset', P1Gear);
 import P2Gear from './gear_sets/p2.gear.json';
 export const P2_PRESET = PresetUtils.makePresetGear('P2 Preset', P2Gear);
+import P2FourSetGear from './gear_sets/p2_4set.gear.json';
+export const P2_4SET_PRESET = PresetUtils.makePresetGear('P2 4-Set', P2FourSetGear);
 import P3AllianceGear from './gear_sets/p3_alliance.gear.json';
 export const P3_PRESET_ALLI = PresetUtils.makePresetGear('P3 Preset [A]', P3AllianceGear, { faction: Faction.Alliance });
 import P3HordeGear from './gear_sets/p3_horde.gear.json';
