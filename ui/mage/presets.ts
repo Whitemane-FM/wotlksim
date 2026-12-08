@@ -52,6 +52,8 @@ import P3FireAllianceGear from './gear_sets/p3_fire_alliance.gear.json';
 export const FIRE_P3_PRESET_ALLIANCE = PresetUtils.makePresetGear('Fire P3 Preset [A]', P3FireAllianceGear, { talentTree: 1, faction: Faction.Alliance, customCondition: (player: Player<Spec.SpecMage>) => !player.getTalents().icyVeins });
 import P3FireHordeGear from './gear_sets/p3_fire_horde.gear.json';
 export const FIRE_P3_PRESET_HORDE = PresetUtils.makePresetGear('Fire P3 Preset [H]', P3FireHordeGear, { talentTree: 1, faction: Faction.Horde, customCondition: (player: Player<Spec.SpecMage>) => !player.getTalents().icyVeins });
+import P3FireLegendaryGear from './gear_sets/p3_fire_legendary.gear.json';
+export const FIRE_P3_LEGENDARY_PRESET = PresetUtils.makePresetGear('P3 Legendary', P3FireLegendaryGear, { talentTree: 1, customCondition: (player: Player<Spec.SpecMage>) => !player.getTalents().icyVeins });
 import P4FireAllianceGear from './gear_sets/p4_fire_alliance.gear.json';
 export const FIRE_P4_PRESET_ALLIANCE = PresetUtils.makePresetGear('Fire P4 Preset [A]', P4FireAllianceGear, { talentTree: 1, faction: Faction.Alliance, customCondition: (player: Player<Spec.SpecMage>) => !player.getTalents().icyVeins });
 import P4FireHordeGear from './gear_sets/p4_fire_horde.gear.json';
