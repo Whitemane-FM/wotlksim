@@ -33,6 +33,8 @@ import P2Gear from './gear_sets/p2.gear.json';
 export const P2_PRESET = PresetUtils.makePresetGear('P2 Preset', P2Gear);
 import P3Gear from './gear_sets/p3.gear.json';
 export const P3_PRESET = PresetUtils.makePresetGear('P3 Preset', P3Gear);
+import P3LegendaryGear from './gear_sets/p3_legendary.gear.json';
+export const P3_LEGENDARY_PRESET = PresetUtils.makePresetGear('P3 Legendary', P3LegendaryGear);
 import P4Gear from './gear_sets/p4.gear.json';
 export const P4_PRESET = PresetUtils.makePresetGear('P4 Preset', P4Gear);
 

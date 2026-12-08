@@ -143,6 +143,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecShadowPriest, {
 			Presets.P1_PRESET,
 			Presets.P2_PRESET,
 			Presets.P3_PRESET,
+			Presets.P3_LEGENDARY_PRESET,
 			Presets.P4_PRESET,
 		],
 	},
