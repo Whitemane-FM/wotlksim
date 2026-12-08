@@ -130,6 +130,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecBalanceDruid, {
 			Presets.P2_4SET_PRESET,
 			Presets.P3_PRESET_HORDE,
 			Presets.P3_PRESET_ALLI,
+			Presets.P3_LEGENDARY_PRESET,
 			Presets.P4_PRESET_HORDE,
 			Presets.P4_PRESET_ALLI,
 		],

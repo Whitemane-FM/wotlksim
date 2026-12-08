@@ -40,6 +40,8 @@ import P3AllianceGear from './gear_sets/p3_alliance.gear.json';
 export const P3_PRESET_ALLI = PresetUtils.makePresetGear('P3 Preset [A]', P3AllianceGear, { faction: Faction.Alliance });
 import P3HordeGear from './gear_sets/p3_horde.gear.json';
 export const P3_PRESET_HORDE = PresetUtils.makePresetGear('P3 Preset [H]', P3HordeGear, { faction: Faction.Horde });
+import P3LegendaryGear from './gear_sets/p3_legendary.gear.json';
+export const P3_LEGENDARY_PRESET = PresetUtils.makePresetGear('P3 Legendary', P3LegendaryGear, { professions: [Profession.Engineering, Profession.Tailoring] });
 import P4AllianceGear from './gear_sets/p4_alliance.gear.json';
 export const P4_PRESET_ALLI = PresetUtils.makePresetGear('P4 Preset [A]', P4AllianceGear, { faction: Faction.Alliance });
 import P4HordeGear from './gear_sets/p4_horde.gear.json';
