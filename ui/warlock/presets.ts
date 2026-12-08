@@ -39,6 +39,8 @@ import P3AfflictionAllianceGear from './gear_sets/p3_affliction_alliance.gear.js
 export const P3_AFFLICTION_ALLIANCE_PRESET = PresetUtils.makePresetGear('P3 Affliction [A]', P3AfflictionAllianceGear, { tooltip: BIS_TOOLTIP, talentTree: 0, faction: Faction.Alliance });
 import P3AfflictionHordeGear from './gear_sets/p3_affliction_horde.gear.json';
 export const P3_AFFLICTION_HORDE_PRESET = PresetUtils.makePresetGear('P3 Affliction [H]', P3AfflictionHordeGear, { tooltip: BIS_TOOLTIP, talentTree: 0, faction: Faction.Horde });
+import P3AfflictionAltGear from './gear_sets/p3_affliction_alt.gear.json';
+export const P3_AFFLICTION_ALT_PRESET = PresetUtils.makePresetGear('P3 Affliction Alternative', P3AfflictionAltGear, { tooltip: BIS_TOOLTIP, talentTree: 0 });
 import P4AfflictionGear from './gear_sets/p4_affliction.gear.json';
 export const P4_AFFLICTION_PRESET = PresetUtils.makePresetGear('P4 Affliction', P4AfflictionGear, { tooltip: BIS_TOOLTIP, talentTree: 0 });
 import PreraidDemoDestroGear from './gear_sets/preraid_demodestro.gear.json';
