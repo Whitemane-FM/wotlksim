@@ -175,6 +175,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecMage, {
 			Presets.FFB_P2_PRESET,
 			Presets.ARCANE_P3_PRESET_ALLIANCE,
 			Presets.ARCANE_P3_PRESET_HORDE,
+			Presets.ARCANE_P3_LEGENDARY_PRESET,
 			Presets.FROST_P3_PRESET_ALLIANCE,
 			Presets.FROST_P3_PRESET_HORDE,
 			Presets.FIRE_P3_PRESET_ALLIANCE,

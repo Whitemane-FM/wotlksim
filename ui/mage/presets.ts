@@ -38,6 +38,8 @@ import P3ArcaneAllianceGear from './gear_sets/p3_arcane_alliance.gear.json';
 export const ARCANE_P3_PRESET_ALLIANCE = PresetUtils.makePresetGear('Arcane P3 Preset [A]', P3ArcaneAllianceGear, { talentTree: 0, faction: Faction.Alliance });
 import P3ArcaneHordeGear from './gear_sets/p3_arcane_horde.gear.json';
 export const ARCANE_P3_PRESET_HORDE = PresetUtils.makePresetGear('Arcane P3 Preset [H]', P3ArcaneHordeGear, { talentTree: 0, faction: Faction.Horde });
+import P3ArcaneLegendaryGear from './gear_sets/p3_arcane_legendary.gear.json';
+export const ARCANE_P3_LEGENDARY_PRESET = PresetUtils.makePresetGear('Arcane P3 Legendary', P3ArcaneLegendaryGear, { talentTree: 0 });
 import P4ArcaneAllianceGear from './gear_sets/p4_arcane_alliance.gear.json';
 export const ARCANE_P4_PRESET_ALLIANCE = PresetUtils.makePresetGear('Arcane P4 Preset [A]', P4ArcaneAllianceGear, { talentTree: 0, faction: Faction.Alliance });
 import P4ArcaneHordeGear from './gear_sets/p4_arcane_horde.gear.json';
