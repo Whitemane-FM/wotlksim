@@ -67,6 +67,14 @@ func (b *BotService) HandleCommand(ctx context.Context, cmd BotCommand, progress
 		return BotResponse{}, errors.New("missing_user")
 	}
 
+	registered, err := b.chars.IsRegistered(ctx, cmd.DiscordUserID)
+	if err != nil {
+		return BotResponse{}, err
+	}
+	if !registered {
+		return BotResponse{Content: b.notLoggedInMessage()}, nil
+	}
+
 	switch cmd.Name {
 	case "character import":
 		return b.handleCharacterImport(ctx, cmd)
@@ -344,6 +352,14 @@ func (b *BotService) CharacterNames(ctx context.Context, discordUserID, query st
 		names = names[:25]
 	}
 	return names, nil
+}
+
+func (b *BotService) notLoggedInMessage() string {
+	msg := "Nie jesteś jeszcze zalogowany w aplikacji. Zaloguj się przez Discord na stronie symulatora"
+	if publicURL := strings.TrimRight(b.cfg.PublicURL, "/"); publicURL != "" {
+		return msg + ": " + publicURL + "/wotlksim/characters/ — potem spróbuj ponownie."
+	}
+	return msg + ", a potem spróbuj ponownie."
 }
 
 func (b *BotService) characterClassAndSpec(c Character) (string, string) {

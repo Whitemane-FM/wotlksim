@@ -819,3 +819,76 @@ func TestBotCharacterNamesAutocomplete(t *testing.T) {
 		t.Errorf("CharacterNames(u2) = %v, want [Other]", other)
 	}
 }
+
+func TestBotPromptsUnregisteredUserToLogIn(t *testing.T) {
+	ctx := context.Background()
+	env := newBotTestEnv(t)
+
+	commands := []BotCommand{
+		{Name: "character import", Options: map[string]string{"data": retPaladinAddonJSON}},
+		{Name: "character list"},
+		{Name: "character default", Options: map[string]string{"name": "Testpal"}},
+		{Name: "character delete", Options: map[string]string{"name": "Testpal"}},
+		{Name: "sim"},
+		{Name: "statweights"},
+	}
+	for _, cmd := range commands {
+		cmd.GuildID = botTestGuildID
+		cmd.DiscordUserID = "never-logged-in"
+		resp, err := env.svc.HandleCommand(ctx, cmd, nil)
+		if err != nil {
+			t.Fatalf("%s for unregistered user returned error: %v", cmd.Name, err)
+		}
+		if !strings.Contains(resp.Content, "zalogowany") || !strings.Contains(resp.Content, botTestPublicURL+"/wotlksim/characters/") {
+			t.Errorf("%s response = %q, want login prompt with %s/wotlksim/characters/", cmd.Name, resp.Content, botTestPublicURL)
+		}
+	}
+
+	if env.queue.calls != 0 {
+		t.Fatalf("sim queue called %d times for unregistered user, want 0", env.queue.calls)
+	}
+	chars, err := env.chars.List(ctx, "never-logged-in")
+	if err != nil {
+		t.Fatalf("List: %v", err)
+	}
+	if len(chars) != 0 {
+		t.Fatalf("unregistered user has %d characters, want 0", len(chars))
+	}
+
+	// Autocomplete must not expose anything before login either.
+	names, err := env.svc.CharacterNames(ctx, "never-logged-in", "")
+	if err != nil {
+		t.Fatalf("CharacterNames: %v", err)
+	}
+	if len(names) != 0 {
+		t.Fatalf("CharacterNames for unregistered user = %v, want none", names)
+	}
+
+	// After a web login the same user can import through the bot.
+	env.addUser(t, "never-logged-in")
+	imported := env.importCharacter(t, "never-logged-in", retPaladinAddonJSON)
+	if !strings.Contains(imported.Content, "Dodano postać") {
+		t.Fatalf("import after login = %q, want Dodano postac", imported.Content)
+	}
+}
+
+func TestBotLoginPromptWithoutPublicURL(t *testing.T) {
+	ctx := context.Background()
+	env := newBotTestEnv(t)
+	env.svc.cfg.PublicURL = ""
+
+	resp, err := env.svc.HandleCommand(ctx, BotCommand{
+		GuildID:       botTestGuildID,
+		DiscordUserID: "never-logged-in",
+		Name:          "character list",
+	}, nil)
+	if err != nil {
+		t.Fatalf("character list for unregistered user: %v", err)
+	}
+	if !strings.Contains(resp.Content, "Zaloguj się przez Discord") {
+		t.Fatalf("response = %q, want login hint", resp.Content)
+	}
+	if strings.Contains(resp.Content, "http") {
+		t.Fatalf("response = %q, should not contain a URL when PublicURL is empty", resp.Content)
+	}
+}

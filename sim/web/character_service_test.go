@@ -55,6 +55,30 @@ func newTestCharacterService(t *testing.T) (*CharacterService, *Store) {
 	return NewCharacterService(store, catalog), store
 }
 
+func TestServiceIsRegistered(t *testing.T) {
+	ctx := context.Background()
+	svc, store := newTestCharacterService(t)
+
+	registered, err := svc.IsRegistered(ctx, "discord-1")
+	if err != nil {
+		t.Fatalf("IsRegistered before login: %v", err)
+	}
+	if registered {
+		t.Fatal("IsRegistered before login = true, want false")
+	}
+
+	if _, err := store.UpsertUser(ctx, "discord-1", "alice", ""); err != nil {
+		t.Fatalf("UpsertUser: %v", err)
+	}
+	registered, err = svc.IsRegistered(ctx, "discord-1")
+	if err != nil {
+		t.Fatalf("IsRegistered after login: %v", err)
+	}
+	if !registered {
+		t.Fatal("IsRegistered after login = false, want true")
+	}
+}
+
 func TestServiceImportCreatesThenUpdates(t *testing.T) {
 	ctx := context.Background()
 	svc, store := newTestCharacterService(t)

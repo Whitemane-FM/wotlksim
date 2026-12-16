@@ -99,6 +99,20 @@ func (s *CharacterService) Get(ctx context.Context, ownerDiscordID, id string) (
 	return s.store.GetCharacter(ctx, ownerDiscordID, id)
 }
 
+// IsRegistered reports whether the Discord user has logged into the web app at
+// least once (i.e. has a users row). Bot commands use it to ask unregistered
+// members to log in on the website before importing characters.
+func (s *CharacterService) IsRegistered(ctx context.Context, discordUserID string) (bool, error) {
+	_, err := s.store.GetUser(ctx, discordUserID)
+	if errors.Is(err, ErrNotFound) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
 func (s *CharacterService) UpdateProfile(ctx context.Context, ownerDiscordID, id, profileJSON, resolvedProfileJSON string) (Character, error) {
 	c, err := s.store.GetCharacter(ctx, ownerDiscordID, id)
 	if err != nil {
