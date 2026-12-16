@@ -15,6 +15,7 @@ import { addRaidSimAction, RaidSimResultsManager } from './components/raid_sim_a
 import { SavedDataConfig } from './components/saved_data_manager';
 import { addStatWeightsAction } from './components/stat_weights_action';
 import * as Mechanics from './constants/mechanics';
+import * as OtherConstants from './constants/other';
 import * as Tooltips from './constants/tooltips';
 import { simLaunchStatuses } from './launched_sims';
 import { Player, PlayerConfig, registerSpecConfig as registerPlayerConfig } from './player';
@@ -59,6 +60,18 @@ const SAVED_GEAR_STORAGE_KEY = '__savedGear__';
 const SAVED_ROTATION_STORAGE_KEY = '__savedRotation__';
 const SAVED_SETTINGS_STORAGE_KEY = '__savedSettings__';
 const SAVED_TALENTS_STORAGE_KEY = '__savedTalents__';
+
+interface CharacterDetailResponse {
+	character: {
+		name: string;
+		specDirectory?: string;
+		profile?: any;
+	};
+}
+
+interface MeResponse {
+	csrfToken: string;
+}
 
 export type InputConfig<ModObject> =
 	| InputHelpers.TypedBooleanPickerConfig<ModObject>
@@ -303,7 +316,7 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 			// This needs to go before all the UI components so that gear loading is the
 			// first callback invoked from waitForInit().
 			this.sim.waitForInit().then(() => {
-				this.loadSettings();
+				void this.loadSettings();
 
 				if (isHealingSpec(this.player.spec)) {
 					alert(Tooltips.HEALING_SIM_DISCLAIMER);
@@ -325,7 +338,13 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 		this.addTopbarComponents();
 	}
 
-	private loadSettings() {
+	private async loadSettings() {
+		const characterId = new URLSearchParams(window.location.search).get('character');
+		if (characterId) {
+			await this.loadCharacterSettings(characterId);
+			return;
+		}
+
 		const initEventID = TypedEvent.nextEventID();
 		TypedEvent.freezeAllAndDo(() => {
 			this.applyDefaults(initEventID);
@@ -367,6 +386,166 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 			});
 		});
 
+		this.registerSpecTreeChangeListener();
+	}
+
+	private async loadCharacterSettings(characterId: string) {
+		let detail: CharacterDetailResponse['character'] | null = null;
+		try {
+			const response = await fetch(`/api/characters/${encodeURIComponent(characterId)}`, {
+				credentials: 'same-origin',
+			});
+			if (response.status === 401) {
+				window.location.href = '/auth/discord';
+				return;
+			}
+			if (!response.ok) {
+				alert('Nie udało się wczytać postaci');
+				window.location.href = '/wotlksim/characters/';
+				return;
+			}
+			const body = (await response.json()) as CharacterDetailResponse;
+			detail = body.character;
+		} catch (e) {
+			console.warn('Failed to load character: ' + e);
+		}
+		if (!detail) {
+			alert('Nie udało się wczytać postaci');
+			window.location.href = '/wotlksim/characters/';
+			return;
+		}
+
+		if (detail.specDirectory && OtherConstants.SPEC_DIRECTORY !== detail.specDirectory) {
+			window.location.href =
+				'/wotlksim/' +
+				detail.specDirectory +
+				'/?character=' +
+				encodeURIComponent(characterId);
+			return;
+		}
+
+		let settings: IndividualSimSettings;
+		try {
+			if (detail.profile == null) {
+				throw new Error('missing profile');
+			}
+			settings = IndividualSimSettings.fromJson(detail.profile);
+		} catch (e) {
+			console.warn('Failed to parse character profile: ' + e);
+			alert('Nie udało się wczytać postaci');
+			window.location.href = '/wotlksim/characters/';
+			return;
+		}
+
+		const initEventID = TypedEvent.nextEventID();
+		TypedEvent.freezeAllAndDo(() => {
+			this.applyDefaults(initEventID);
+			this.fromProto(initEventID, settings);
+			this.player.setName(initEventID, detail!.name);
+		});
+		this.registerSpecTreeChangeListener();
+
+		const bar = document.createElement('div');
+		bar.className = 'character-bar';
+		bar.style.cssText =
+			'display:flex;align-items:center;gap:16px;padding:8px 16px;background:#1f2937;color:#f9fafb;';
+
+		const backLink = document.createElement('a');
+		backLink.href = '/wotlksim/characters/';
+		backLink.textContent = '← Moje postaci';
+		backLink.style.color = '#93c5fd';
+		backLink.style.textDecoration = 'none';
+
+		const nameElem = document.createElement('span');
+		nameElem.className = 'character-name';
+		nameElem.textContent = detail.name;
+		nameElem.style.fontWeight = '600';
+
+		const statusElem = document.createElement('span');
+		statusElem.className = 'character-save-status';
+		statusElem.style.marginLeft = 'auto';
+
+		bar.append(backLink, nameElem, statusElem);
+		this.rootElem.prepend(bar);
+
+		let csrfToken = '';
+		try {
+			const meResponse = await fetch('/api/me', { credentials: 'same-origin' });
+			if (meResponse.status === 401) {
+				window.location.href = '/auth/discord';
+				return;
+			}
+			if (meResponse.ok) {
+				const me = (await meResponse.json()) as MeResponse;
+				csrfToken = me.csrfToken;
+			}
+		} catch (e) {
+			console.warn('Failed to fetch CSRF token: ' + e);
+		}
+
+		let saveTimer: number | null = null;
+		let saving = false;
+		let dirty = false;
+
+		const saveProfile = async () => {
+			if (saving) {
+				dirty = true;
+				return;
+			}
+			saving = true;
+			dirty = false;
+			statusElem.textContent = 'Zapisywanie...';
+			try {
+				const response = await fetch(
+					`/api/characters/${encodeURIComponent(characterId)}/profile`,
+					{
+						method: 'PUT',
+						credentials: 'same-origin',
+						headers: {
+							'Content-Type': 'application/json',
+							'X-CSRF-Token': csrfToken,
+						},
+						body: JSON.stringify({
+							profile: IndividualSimSettings.toJson(this.toProto()),
+							resolvedProfile: IndividualSimSettings.toJson(
+								this.toResolvedProto(),
+							),
+						}),
+					},
+				);
+				if (!response.ok) {
+					throw new Error(`HTTP ${response.status}`);
+				}
+				statusElem.textContent = 'Zapisano';
+			} catch (e) {
+				console.warn('Failed to save character: ' + e);
+				statusElem.textContent = 'Błąd zapisu';
+			} finally {
+				saving = false;
+				if (dirty) {
+					dirty = false;
+					void saveProfile();
+				}
+			}
+		};
+
+		this.changeEmitter.on(() => {
+			statusElem.textContent = 'Zapisywanie...';
+			if (saving) {
+				dirty = true;
+				return;
+			}
+			if (saveTimer !== null) {
+				window.clearTimeout(saveTimer);
+			}
+			saveTimer = window.setTimeout(() => {
+				saveTimer = null;
+				void saveProfile();
+			}, 1000);
+		});
+	}
+
+	private registerSpecTreeChangeListener() {
 		// wotlksim: switching the spec (main talent tree) sets the rotation back to "Auto", so the
 		// rotation of the new spec is used right away. Registered after loading so saved settings stay.
 		let lastTree = this.player.getTalentTree();
@@ -631,6 +810,22 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 		}
 
 		return proto;
+	}
+
+	toResolvedProto(): IndividualSimSettings {
+		const profile = IndividualSimSettings.clone(this.toProto());
+		const req = this.sim.makeRaidSimRequest(false);
+		const raid = req.raid!;
+		const player = raid.parties[0].players[0];
+		delete player.database;
+		profile.player = player;
+		profile.raidBuffs = raid.buffs;
+		profile.partyBuffs = raid.parties[0].buffs;
+		profile.debuffs = raid.debuffs;
+		profile.encounter = req.encounter;
+		profile.targetDummies = this.sim.raid.getTargetDummies();
+		profile.tanks = raid.tanks;
+		return profile;
 	}
 
 	toLink(): string {

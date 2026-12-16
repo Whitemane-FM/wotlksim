@@ -1,0 +1,12 @@
+services:
+  wotlksim:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3333:3333"
+    env_file:
+      - .env
+    volumes:
+      - wotlksim-data:/data
+volumes:
+  wotlksim-data:

@@ -1,23 +1,41 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.21
+FROM golang:1.23-bookworm AS builder
 
-WORKDIR /wotlk
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git make curl unzip xz-utils ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Node.js 19.8.0
+RUN curl -fsSL https://nodejs.org/dist/v19.8.0/node-v19.8.0-linux-x64.tar.xz \
+    | tar -xJ -C /usr/local --strip-components=1
+
+# protoc 25.9
+RUN curl -fsSL https://github.com/protocolbuffers/protobuf/releases/download/v25.9/protoc-25.9-linux-x86_64.zip -o /tmp/protoc.zip \
+    && unzip -o /tmp/protoc.zip -d /usr/local \
+    && chmod +x /usr/local/bin/protoc \
+    && rm /tmp/protoc.zip
+
+RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.6
+
+WORKDIR /src
 COPY . .
-COPY gitconfig /etc/gitconfig
 
-RUN apt-get update
-RUN apt-get install -y protobuf-compiler
-RUN go get -u google.golang.org/protobuf
-RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+RUN npm ci
+RUN make custom-items
+RUN make dist/wotlk/.dirstamp
+RUN make wowsimwotlk
 
-RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
+FROM debian:bookworm-slim
 
-ENV NODE_VERSION=19.8.0
-ENV NVM_DIR="/root/.nvm"
-RUN . "$NVM_DIR/nvm.sh" && nvm install ${NODE_VERSION}
-RUN . "$NVM_DIR/nvm.sh" && nvm use v${NODE_VERSION}
-RUN . "$NVM_DIR/nvm.sh" && nvm alias default v${NODE_VERSION}
-ENV PATH="/root/.nvm/versions/node/v${NODE_VERSION}/bin/:${PATH}"
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
 
-EXPOSE 8080/tcp
+WORKDIR /app
+COPY --from=builder /src/wowsimwotlk /app/wowsimwotlk
+RUN mkdir -p /data
+
+ENV DATA_DIR=/data HOST=0.0.0.0:3333
+EXPOSE 3333
+VOLUME ["/data"]
+
+ENTRYPOINT ["/app/wowsimwotlk", "--launch=false", "--usefs=false"]

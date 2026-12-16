@@ -1,0 +1,10 @@
+node_modules
+dist
+binary_dist
+wowsimwotlk*
+.git
+data
+docs
+.env
+*.log
+*.tmp

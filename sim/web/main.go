@@ -45,11 +45,49 @@ func main() {
 	var useFS = flag.Bool("usefs", false, "Use local file system for client files. Set to true during development.")
 	var wasm = flag.Bool("wasm", false, "Use wasm for sim instead of web server apis. Can only be used with usefs=true")
 	var simName = flag.String("sim", "", "Name of simulator to launch (ex: balance_druid, elemental_shaman, etc)")
-	var host = flag.String("host", "localhost:3333", "URL to host the interface on.")
+	var host = flag.String("host", "", "URL to host the interface on. Defaults to HOST env or localhost:3333.")
 	var launch = flag.Bool("launch", true, "auto launch browser")
 	var skipVersionCheck = flag.Bool("nvc", false, "set true to skip version check")
 
 	flag.Parse()
+
+	cfg, err := LoadConfig(os.Getenv)
+	if err != nil {
+		log.Fatalf("Failed to load config: %v", err)
+	}
+	if *host == "" {
+		*host = cfg.Host
+	}
+	if err := os.MkdirAll(cfg.DataDir, 0o755); err != nil {
+		log.Fatalf("Failed to create data directory %s: %v", cfg.DataDir, err)
+	}
+	store, err := OpenStore(cfg.DBPath())
+	if err != nil {
+		log.Fatalf("Failed to open store: %v", err)
+	}
+	defer store.Close()
+	catalog, err := LoadSpecDefaults()
+	if err != nil {
+		log.Fatalf("Failed to load spec defaults: %v", err)
+	}
+	chars := NewCharacterService(store, catalog)
+	oauth := newDiscordOAuth(cfg)
+	app := NewApp(cfg, store, chars, oauth)
+	app.RegisterRoutes(http.DefaultServeMux)
+
+	queue := NewSimQueue(cfg.SimWorkers)
+	defer queue.Close()
+
+	if cfg.DiscordBotToken != "" {
+		bot := NewBotService(cfg, chars, catalog, queue)
+		session, err := startDiscordBot(bot, cfg)
+		if err != nil {
+			log.Fatalf("discord bot: %v", err)
+		}
+		defer session.Close()
+	} else {
+		log.Printf("Discord bot not configured; running web only.")
+	}
 
 	fmt.Printf("Version: %s\n", Version)
 	if !*skipVersionCheck && Version != "development" {
