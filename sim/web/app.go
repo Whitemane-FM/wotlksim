@@ -46,6 +46,13 @@ func (a *App) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /auth/discord/callback", a.handleDiscordCallback)
 	mux.HandleFunc("GET /api/me", discardAuth(a.requireAuth(a.handleMe)))
 	mux.HandleFunc("POST /api/auth/logout", discardAuth(a.requireAuth(a.requireCSRF(a.handleLogout))))
+	mux.HandleFunc("GET /api/characters", discardAuth(a.requireAuth(a.handleListCharacters)))
+	mux.HandleFunc("POST /api/characters/import", discardAuth(a.requireAuth(a.requireCSRF(a.handleImportCharacter))))
+	mux.HandleFunc("GET /api/characters/{id}", discardAuth(a.requireAuth(a.handleGetCharacter)))
+	mux.HandleFunc("PUT /api/characters/{id}/profile", discardAuth(a.requireAuth(a.requireCSRF(a.handleUpdateCharacterProfile))))
+	mux.HandleFunc("POST /api/characters/{id}/default", discardAuth(a.requireAuth(a.requireCSRF(a.handleSetDefaultCharacter))))
+	mux.HandleFunc("PUT /api/characters/{id}/spec", discardAuth(a.requireAuth(a.requireCSRF(a.handleChangeCharacterSpec))))
+	mux.HandleFunc("DELETE /api/characters/{id}", discardAuth(a.requireAuth(a.requireCSRF(a.handleDeleteCharacter))))
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
