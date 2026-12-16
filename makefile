@@ -224,6 +224,10 @@ sim/core/items/all_items.go: $(call rwildcard,tools/database,*.go) $(call rwildc
 custom-items: sim/core/proto/api.pb.go
 	go run tools/database/gen_db/*.go -outDir=./assets -gen=custom
 
+.PHONY: spec-defaults
+spec-defaults:
+	node tools/gen_spec_defaults.mjs
+
 .PHONY: test
 test: $(OUT_DIR)/lib.wasm binary_dist/dist.go
 	go test --tags=with_db ./sim/...

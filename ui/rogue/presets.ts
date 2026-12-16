@@ -16,6 +16,16 @@ import {
 
 import * as PresetUtils from '../core/preset_utils.js';
 
+import MutilateApl from './apls/mutilate.apl.json';
+import MutilateExposeApl from './apls/mutilate_expose.apl.json';
+import RuptureMutilateApl from './apls/rupture_mutilate.apl.json';
+import RuptureMutilateExposeApl from './apls/rupture_mutilate_expose.apl.json';
+import CombatApl from './apls/combat.apl.json';
+import CombatExposeApl from './apls/combat_expose.apl.json';
+import CombatCleaveSndApl from './apls/combat_cleave_snd.apl.json';
+import CombatCleaveSndExposeApl from './apls/combat_cleave_snd_expose.apl.json';
+import FanAoeApl from './apls/fan_aoe.apl.json';
+
 // Preset options for this spec.
 // Eventually we will import these values for the raid sim too, so its good to
 // keep them in a separate file.
@@ -55,23 +65,14 @@ export const P3_PRESET_HEMO_SUB = PresetUtils.makePresetGear('P3 Hemo Sub', P3He
 import P3DanceSubGear from './gear_sets/p3_dancesub.gear.json';
 export const P3_PRESET_DANCE_SUB = PresetUtils.makePresetGear('P3 Dance Sub', P3DanceSubGear, { talentTree: 2 });
 
-import MutilateApl from './apls/mutilate.apl.json'
 export const ROTATION_PRESET_MUTILATE = PresetUtils.makePresetAPLRotation('Mutilate', MutilateApl, { talentTree: 0 });
-import MutilateExposeApl from './apls/mutilate_expose.apl.json'
 export const ROTATION_PRESET_RUPTURE_MUTILATE = PresetUtils.makePresetAPLRotation('Rupture Mutilate', RuptureMutilateApl, { talentTree: 0 });
-import RuptureMutilateApl from './apls/rupture_mutilate.apl.json'
 export const ROTATION_PRESET_MUTILATE_EXPOSE = PresetUtils.makePresetAPLRotation('Mutilate w/ Expose', MutilateExposeApl, { talentTree: 0 });
-import RuptureMutilateExposeApl from './apls/rupture_mutilate_expose.apl.json'
 export const ROTATION_PRESET_RUPTURE_MUTILATE_EXPOSE = PresetUtils.makePresetAPLRotation('Rupture Mutilate w/ Expose', RuptureMutilateExposeApl, { talentTree: 0 });
-import CombatApl from './apls/combat.apl.json'
 export const ROTATION_PRESET_COMBAT = PresetUtils.makePresetAPLRotation('Combat', CombatApl, { talentTree: 1 });
-import CombatExposeApl from './apls/combat_expose.apl.json'
 export const ROTATION_PRESET_COMBAT_EXPOSE = PresetUtils.makePresetAPLRotation('Combat w/ Expose', CombatExposeApl, { talentTree: 1 });
-import CombatCleaveSndApl from './apls/combat_cleave_snd.apl.json'
 export const ROTATION_PRESET_COMBAT_CLEAVE_SND = PresetUtils.makePresetAPLRotation('Combat Cleave SND', CombatCleaveSndApl, { talentTree: 1 });
-import CombatCleaveSndExposeApl from './apls/combat_cleave_snd_expose.apl.json'
 export const ROTATION_PRESET_COMBAT_CLEAVE_SND_EXPOSE = PresetUtils.makePresetAPLRotation('Combat Cleave SND w/ Expose', CombatCleaveSndExposeApl, { talentTree: 1 });
-import FanAoeApl from './apls/fan_aoe.apl.json'
 export const ROTATION_PRESET_AOE = PresetUtils.makePresetAPLRotation('Fan AOE', FanAoeApl);
 
 // Default talents. Uses the wowhead calculator format, make the talents on
