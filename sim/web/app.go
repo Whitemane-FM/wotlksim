@@ -18,12 +18,6 @@ type DiscordOAuthClient interface {
 	Exchange(ctx context.Context, code string) (DiscordIdentity, []string, error)
 }
 
-// newDiscordOAuth is a temporary placeholder until Task 2 adds the real
-// Discord OAuth implementation in discord_oauth.go.
-func newDiscordOAuth(cfg Config) DiscordOAuthClient {
-	return nil
-}
-
 type App struct {
 	cfg   Config
 	store *Store
@@ -48,6 +42,10 @@ func (a *App) RegisterRoutes(mux *http.ServeMux) {
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("ok"))
 	})
+	mux.HandleFunc("GET /auth/discord", a.handleDiscordLogin)
+	mux.HandleFunc("GET /auth/discord/callback", a.handleDiscordCallback)
+	mux.HandleFunc("GET /api/me", discardAuth(a.requireAuth(a.handleMe)))
+	mux.HandleFunc("POST /api/auth/logout", discardAuth(a.requireAuth(a.requireCSRF(a.handleLogout))))
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
