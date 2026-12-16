@@ -423,13 +423,11 @@ async function main() {
 
 		const {
 			Class,
-			Consumes,
 			Cooldowns,
 			Debuffs,
 			Glyphs,
 			HandType,
 			HealingModel,
-			IndividualBuffs,
 			PartyBuffs,
 			Profession,
 			RaidBuffs,
