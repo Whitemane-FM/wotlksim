@@ -38,3 +38,6 @@ wowsimwotlk*.h
 
 # Python bytecode
 __pycache__/
+
+# local server data
+/data/
