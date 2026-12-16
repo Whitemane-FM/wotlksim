@@ -75,6 +75,20 @@ func main() {
 	app := NewApp(cfg, store, chars, oauth)
 	app.RegisterRoutes(http.DefaultServeMux)
 
+	queue := NewSimQueue(cfg.SimWorkers)
+	defer queue.Close()
+
+	if cfg.DiscordBotToken != "" {
+		bot := NewBotService(cfg, chars, catalog, queue)
+		session, err := startDiscordBot(bot, cfg)
+		if err != nil {
+			log.Fatalf("discord bot: %v", err)
+		}
+		defer session.Close()
+	} else {
+		log.Printf("Discord bot not configured; running web only.")
+	}
+
 	fmt.Printf("Version: %s\n", Version)
 	if !*skipVersionCheck && Version != "development" {
 		go func() {
