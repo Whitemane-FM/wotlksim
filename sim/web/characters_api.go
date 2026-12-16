@@ -153,7 +153,11 @@ func (a *App) handleImportCharacter(w http.ResponseWriter, r *http.Request) {
 	}
 	result, err := a.chars.ImportAddon(r.Context(), info.User.DiscordUserID, req.Addon)
 	if err != nil {
-		writeError(w, http.StatusBadRequest, err.Error())
+		if isValidationError(err) {
+			writeError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "internal_error")
 		return
 	}
 	writeJSON(w, http.StatusOK, importCharacterResponseJSON{
@@ -223,7 +227,11 @@ func (a *App) handleUpdateCharacterProfile(w http.ResponseWriter, r *http.Reques
 			writeError(w, http.StatusConflict, "conflict")
 			return
 		}
-		writeError(w, http.StatusBadRequest, err.Error())
+		if isValidationError(err) {
+			writeError(w, http.StatusBadRequest, "invalid_profile")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "internal_error")
 		return
 	}
 	writeJSON(w, http.StatusOK, characterResponseJSON{
@@ -271,7 +279,11 @@ func (a *App) handleChangeCharacterSpec(w http.ResponseWriter, r *http.Request) 
 			writeError(w, http.StatusConflict, "conflict")
 			return
 		}
-		writeError(w, http.StatusBadRequest, err.Error())
+		if isValidationError(err) {
+			writeError(w, http.StatusBadRequest, "invalid_spec")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "internal_error")
 		return
 	}
 	writeJSON(w, http.StatusOK, characterResponseJSON{

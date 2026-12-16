@@ -140,7 +140,7 @@ func (a *App) handleDiscordCallback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if !containsString(guilds, a.cfg.DiscordGuildID) {
+	if a.cfg.DiscordGuildID != "" && !containsString(guilds, a.cfg.DiscordGuildID) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.WriteHeader(http.StatusForbidden)
 		_, _ = w.Write([]byte(`<!doctype html>

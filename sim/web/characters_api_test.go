@@ -501,6 +501,96 @@ func TestCharactersAPIProfileUpdate(t *testing.T) {
 	}
 }
 
+func TestCharactersAPICorruptStoredProfileReturnsInternalError(t *testing.T) {
+	api := newAuthedAPI(t)
+	imported := importViaAPI(t, api, api.tokenA, api.csrfA, survikrowaAddonJSON).Character
+
+	if _, err := api.store.db.Exec(`UPDATE characters SET profile_json = ? WHERE id = ?`, `{"player":`, imported.ID); err != nil {
+		t.Fatalf("corrupt stored profile: %v", err)
+	}
+
+	rec := doRequest(t, api.mux, http.MethodGet, "/api/characters/"+imported.ID, "", api.tokenA, "")
+	if rec.Code != http.StatusInternalServerError {
+		t.Fatalf("GET corrupt profile status = %d, want 500; body=%s", rec.Code, rec.Body.String())
+	}
+	if code := decodeError(t, rec); code != "internal_error" {
+		t.Errorf("GET corrupt profile error = %q, want internal_error", code)
+	}
+	if strings.Contains(rec.Body.String(), "player") {
+		t.Errorf("response leaked internal profile details: %s", rec.Body.String())
+	}
+}
+
+func TestCharactersAPIInternalErrorsAreNotLeaked(t *testing.T) {
+	api := newAuthedAPI(t)
+	imported := importViaAPI(t, api, api.tokenA, api.csrfA, survikrowaAddonJSON).Character
+
+	if _, err := api.store.db.Exec(`CREATE TRIGGER fail_character_update BEFORE UPDATE ON characters BEGIN SELECT RAISE(ABORT, 'boom internal storage detail'); END`); err != nil {
+		t.Fatalf("create failure trigger: %v", err)
+	}
+
+	assertNoLeak := func(t *testing.T, rec *httptest.ResponseRecorder) {
+		t.Helper()
+		if rec.Code != http.StatusInternalServerError {
+			t.Fatalf("status = %d, want 500; body=%s", rec.Code, rec.Body.String())
+		}
+		if code := decodeError(t, rec); code != "internal_error" {
+			t.Errorf("error = %q, want internal_error", code)
+		}
+		body := rec.Body.String()
+		if strings.Contains(body, "boom") || strings.Contains(body, "update character") {
+			t.Errorf("response leaked internal error details: %s", body)
+		}
+	}
+
+	customProfile := `{"player":{"name":"Survikrowa","class":"ClassPaladin"},"settings":{"iterations":100}}`
+	t.Run("update profile storage error", func(t *testing.T) {
+		rec := doRequest(t, api.mux, http.MethodPut, "/api/characters/"+imported.ID+"/profile",
+			marshalProfileBody(t, json.RawMessage(customProfile), json.RawMessage(`null`)), api.tokenA, api.csrfA)
+		assertNoLeak(t, rec)
+	})
+	t.Run("change spec storage error", func(t *testing.T) {
+		specBody, err := json.Marshal(map[string]int32{"spec": int32(proto.Spec_SpecProtectionPaladin)})
+		if err != nil {
+			t.Fatalf("marshal spec body: %v", err)
+		}
+		rec := doRequest(t, api.mux, http.MethodPut, "/api/characters/"+imported.ID+"/spec", string(specBody), api.tokenA, api.csrfA)
+		assertNoLeak(t, rec)
+	})
+	t.Run("import storage error", func(t *testing.T) {
+		body, err := json.Marshal(map[string]string{"addon": survikrowaAddonJSON})
+		if err != nil {
+			t.Fatalf("marshal import body: %v", err)
+		}
+		rec := doRequest(t, api.mux, http.MethodPost, "/api/characters/import", string(body), api.tokenA, api.csrfA)
+		assertNoLeak(t, rec)
+	})
+
+	t.Run("update profile validation error stays 400", func(t *testing.T) {
+		rec := doRequest(t, api.mux, http.MethodPut, "/api/characters/"+imported.ID+"/profile",
+			marshalProfileBody(t, json.RawMessage(`{}`), json.RawMessage(`null`)), api.tokenA, api.csrfA)
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("status = %d, want 400; body=%s", rec.Code, rec.Body.String())
+		}
+		if code := decodeError(t, rec); code != "invalid_profile" {
+			t.Errorf("error = %q, want invalid_profile", code)
+		}
+	})
+	t.Run("change spec validation error stays 400", func(t *testing.T) {
+		specBody, err := json.Marshal(map[string]int32{"spec": int32(proto.Spec_SpecWarrior)})
+		if err != nil {
+			t.Fatalf("marshal spec body: %v", err)
+		}
+		rec := doRequest(t, api.mux, http.MethodPut, "/api/characters/"+imported.ID+"/spec", string(specBody), api.tokenA, api.csrfA)
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("status = %d, want 400; body=%s", rec.Code, rec.Body.String())
+		}
+		if code := decodeError(t, rec); code != "invalid_spec" {
+			t.Errorf("error = %q, want invalid_spec", code)
+		}
+	})
+}
+
 func TestCharactersAPIDefaultSpecDelete(t *testing.T) {
 	api := newAuthedAPI(t)
 	ctx := context.Background()

@@ -14,6 +14,27 @@ type CharacterService struct {
 	catalog *SpecDefaultsCatalog
 }
 
+// validationError marks errors caused by invalid client input, as opposed to
+// storage or internal failures, so handlers can map them to 400 safely.
+type validationError struct {
+	err error
+}
+
+func (e validationError) Error() string { return e.err.Error() }
+func (e validationError) Unwrap() error { return e.err }
+
+func invalidInputError(err error) error {
+	if err == nil {
+		return nil
+	}
+	return validationError{err: err}
+}
+
+func isValidationError(err error) bool {
+	var v validationError
+	return errors.As(err, &v)
+}
+
 func NewCharacterService(store *Store, catalog *SpecDefaultsCatalog) *CharacterService {
 	return &CharacterService{store: store, catalog: catalog}
 }
@@ -26,11 +47,11 @@ type ImportResult struct {
 func (s *CharacterService) ImportAddon(ctx context.Context, ownerDiscordID, addonJSON string) (ImportResult, error) {
 	parsed, err := ParseAddonExport(addonJSON, s.catalog)
 	if err != nil {
-		return ImportResult{}, err
+		return ImportResult{}, invalidInputError(err)
 	}
 	profile, err := BuildProfileFromAddon(s.catalog, parsed)
 	if err != nil {
-		return ImportResult{}, err
+		return ImportResult{}, invalidInputError(err)
 	}
 	profileJSON, err := MarshalProfileJSON(profile)
 	if err != nil {
@@ -84,11 +105,11 @@ func (s *CharacterService) UpdateProfile(ctx context.Context, ownerDiscordID, id
 		return Character{}, err
 	}
 	if _, err := ParseProfileJSON(profileJSON); err != nil {
-		return Character{}, err
+		return Character{}, invalidInputError(err)
 	}
 	if resolvedProfileJSON != "" {
 		if _, err := ParseProfileJSON(resolvedProfileJSON); err != nil {
-			return Character{}, err
+			return Character{}, invalidInputError(err)
 		}
 	}
 
@@ -105,13 +126,13 @@ func (s *CharacterService) ChangeSpec(ctx context.Context, ownerDiscordID, id st
 
 	def, err := s.catalog.ForSpec(spec)
 	if err != nil {
-		return Character{}, err
+		return Character{}, invalidInputError(err)
 	}
 	if def.Class != c.Class {
-		return Character{}, fmt.Errorf("spec %d does not belong to class %d", spec, c.Class)
+		return Character{}, invalidInputError(fmt.Errorf("spec %d does not belong to class %d", spec, c.Class))
 	}
 	if strings.TrimSpace(c.AddonJSON) == "" {
-		return Character{}, errors.New("character has no addon data to rebuild")
+		return Character{}, invalidInputError(errors.New("character has no addon data to rebuild"))
 	}
 
 	parsed, err := ParseAddonExport(c.AddonJSON, s.catalog)

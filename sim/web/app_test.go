@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -27,5 +28,28 @@ func TestAppHealthz(t *testing.T) {
 	}
 	if ct := rec.Header().Get("Content-Type"); ct != "text/plain; charset=utf-8" && ct != "text/plain" {
 		t.Errorf("Content-Type = %q, want text/plain", ct)
+	}
+}
+
+func TestWriteJSONMarshalErrorReturnsInternalError(t *testing.T) {
+	rec := httptest.NewRecorder()
+	writeJSON(rec, http.StatusOK, map[string]any{
+		"profile": json.RawMessage(`{"player":`),
+	})
+
+	if rec.Code != http.StatusInternalServerError {
+		t.Fatalf("status = %d, want 500 (body=%q)", rec.Code, rec.Body.String())
+	}
+	if ct := rec.Header().Get("Content-Type"); ct != "application/json" {
+		t.Errorf("Content-Type = %q, want application/json", ct)
+	}
+	var body struct {
+		Error string `json:"error"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("decode error JSON %q: %v", rec.Body.String(), err)
+	}
+	if body.Error != "internal_error" {
+		t.Errorf("error = %q, want internal_error", body.Error)
 	}
 }

@@ -403,6 +403,37 @@ func TestOAuthCallbackRejectsBadStateAndGuild(t *testing.T) {
 	})
 }
 
+func TestOAuthCallbackWithoutConfiguredGuildCreatesSession(t *testing.T) {
+	fake := &fakeOAuth{
+		identity: DiscordIdentity{ID: "1001", Username: "alice", Avatar: "avatar-hash"},
+		guilds:   nil,
+	}
+	app, mux := newTestApp(t, fake)
+	app.cfg.DiscordGuildID = ""
+
+	req := httptest.NewRequest(http.MethodGet, "/auth/discord/callback?code=the-code&state=state-123", nil)
+	req.AddCookie(&http.Cookie{Name: testStateCookieName, Value: "state-123"})
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("status = %d, want 303 (body=%q)", rec.Code, rec.Body.String())
+	}
+	if loc := rec.Header().Get("Location"); loc != "/wotlksim/characters/" {
+		t.Errorf("Location = %q, want /wotlksim/characters/", loc)
+	}
+	if c := findCookie(t, rec.Result().Cookies(), testSessionCookieName); c == nil || c.Value == "" {
+		t.Errorf("missing session cookie: %+v", c)
+	}
+	var count int
+	if err := app.store.db.QueryRow(`SELECT COUNT(*) FROM sessions`).Scan(&count); err != nil {
+		t.Fatalf("count sessions: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("session count = %d, want 1", count)
+	}
+}
+
 func assertNoSessions(t *testing.T, app *App, cookies []*http.Cookie) {
 	t.Helper()
 	var count int
