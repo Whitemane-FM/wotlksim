@@ -18,6 +18,37 @@ Links for latest Sim build:
 Then unzip the downloaded file, then open the unzipped file to open the sim in your browser!
 
 Alternatively, you can choose from a specific relase on the [Releases](https://github.com/Whitemane-FM/wotlksim/releases) page and click the suitable link under "Assets"
+
+# Self-hosting (Docker + Discord bot)
+
+Instancję symulatora wraz z botem Discord można uruchomić za pomocą Dockera i docker-compose.
+
+1. Skopiuj szablon konfiguracji i uzupełnij wartości:
+   ```sh
+   cp .env.example .env
+   ```
+   Ustaw `PUBLIC_URL` (dla lokalnego testu `http://localhost:3333`, dla publicznego hosta np. `https://simy.mojadomena.pl`) oraz dane aplikacji Discord: `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`. Szczegółowe wskazówki znajdują się w komentarzach w `.env.example`.
+
+   W skrócie: utwórz aplikację na [Discord Developer Portal](https://discord.com/developers/applications), w zakładce OAuth2 → Redirects dodaj `<PUBLIC_URL>/auth/discord/callback`, zaproś bota z uprawnieniami `applications.commands` + `bot` na swój serwer i skopiuj ID serwera (włączając Developer Mode w Discordzie).
+
+2. Zbuduj obraz i uruchom kontener:
+   ```sh
+   docker compose up -d --build
+   ```
+   Po starcie otwórz `<PUBLIC_URL>/wotlksim/characters/` i zaloguj się przez Discord.
+
+3. Zaimportuj postać z addonu WSE: w grze wpisz `/wse`, skopiuj wygenerowany JSON i wklej go na stronie `/wotlksim/characters/` lub użyj komendy bota `/character import`.
+
+4. Komendy bota Discord dostępne na skonfigurowanym serwerze:
+   - `/character import` – import postaci z addonu WSE,
+   - `/character list` – lista zapisanych postaci,
+   - `/character default` – ustawienie domyślnej postaci,
+   - `/character delete` – usunięcie zapisanej postaci,
+   - `/sim` – Quick Sim postaci (domyślnej lub wskazanej nazwą),
+   - `/statweights` – stat weights postaci (domyślnej lub wskazanej nazwą).
+
+`PUBLIC_URL` musi być publicznie dostępnym adresem z HTTPS, aby logowanie OAuth Discord działało poprawnie. Terminację TLS i reverse proxy należy skonfigurować po stronie hostera (np. nginx/Caddy), przekierowując ruch na port `3333`. Dane (baza SQLite) są przechowywane w wolumenie `wotlksim-data` podpiętym pod `/data` i pozostają po restarcie lub aktualizacji kontenera.
+
 # Local Dev Installation
 
 This project has dependencies on Go >=1.21, protobuf-compiler and the corresponding Go plugins, and node >= 14.0.
