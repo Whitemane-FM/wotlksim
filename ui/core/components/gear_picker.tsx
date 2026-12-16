@@ -20,7 +20,7 @@ import { formatDeltaTextElem } from '../utils';
 import { BaseModal } from './base_modal';
 import { Component } from './component';
 import { FiltersMenu } from './filters_menu';
-import { BASE_VERSION_ID_OFFSET, getUpgradeChain, getUpgradeLevel, isUpgradeVersion } from '../upgrades';
+import { getUpgradeChain, getUpgradeLevel } from '../upgrades';
 import {
 	makePhaseSelector,
 	makeShow1hWeaponsSelector,
@@ -466,20 +466,10 @@ export class SelectorModal extends BaseModal {
 		this.contentElem.innerText = '';
 
 		const { slot, equippedItem, eligibleItems, eligibleEnchants, gearData } = this.config;
-		const eligibleItemIds = new Set(eligibleItems.map(item => item.id));
 
 		this.addTab<Item>(
 			'Items',
-			// wotlksim: upgrade versions are only listed in the Upgrade tab. Where a lower item level
-			// Whitemane version exists (ID + BASE_VERSION_ID_OFFSET), the list shows that one instead of
-			// the higher original; the original stays in the Upgrade tab.
-			eligibleItems
-				.filter(item =>
-					item.id > BASE_VERSION_ID_OFFSET
-						? true
-						: !isUpgradeVersion(item.id) && !eligibleItemIds.has(item.id + BASE_VERSION_ID_OFFSET),
-				)
-				.map(item => {
+			eligibleItems.map(item => {
 				return {
 					item: item,
 					id: item.id,
