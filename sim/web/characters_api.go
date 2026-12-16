@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"sort"
 	"strings"
 	"time"
 
@@ -45,6 +46,41 @@ type characterDetailResponseJSON struct {
 type importCharacterResponseJSON struct {
 	Character characterSummaryJSON `json:"character"`
 	Created   bool                 `json:"created"`
+}
+
+type specSummaryJSON struct {
+	Spec      int32  `json:"spec"`
+	SpecName  string `json:"specName"`
+	Directory string `json:"directory"`
+	Class     int32  `json:"class"`
+	ClassName string `json:"className"`
+}
+
+type specsResponseJSON struct {
+	Specs []specSummaryJSON `json:"specs"`
+}
+
+func (a *App) handleListSpecs(w http.ResponseWriter, r *http.Request) {
+	if _, ok := authFromContext(r.Context()); !ok {
+		writeError(w, http.StatusUnauthorized, "not_authenticated")
+		return
+	}
+	items := make([]specSummaryJSON, 0)
+	if catalog := a.specCatalog(); catalog != nil {
+		for _, def := range catalog.Specs {
+			items = append(items, specSummaryJSON{
+				Spec:      def.Spec,
+				SpecName:  def.SpecName,
+				Directory: def.Directory,
+				Class:     def.Class,
+				ClassName: strings.TrimPrefix(proto.Class_name[def.Class], "Class"),
+			})
+		}
+		sort.Slice(items, func(i, j int) bool {
+			return items[i].Spec < items[j].Spec
+		})
+	}
+	writeJSON(w, http.StatusOK, specsResponseJSON{Specs: items})
 }
 
 func characterSummary(c Character, catalog *SpecDefaultsCatalog) characterSummaryJSON {

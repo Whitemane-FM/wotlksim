@@ -45,6 +45,7 @@ func (a *App) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /auth/discord", a.handleDiscordLogin)
 	mux.HandleFunc("GET /auth/discord/callback", a.handleDiscordCallback)
 	mux.HandleFunc("GET /api/me", discardAuth(a.requireAuth(a.handleMe)))
+	mux.HandleFunc("GET /api/specs", discardAuth(a.requireAuth(a.handleListSpecs)))
 	mux.HandleFunc("POST /api/auth/logout", discardAuth(a.requireAuth(a.requireCSRF(a.handleLogout))))
 	mux.HandleFunc("GET /api/characters", discardAuth(a.requireAuth(a.handleListCharacters)))
 	mux.HandleFunc("POST /api/characters/import", discardAuth(a.requireAuth(a.requireCSRF(a.handleImportCharacter))))

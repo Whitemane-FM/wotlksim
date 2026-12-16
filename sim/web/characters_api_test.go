@@ -131,6 +131,75 @@ func marshalProfileBody(t *testing.T, profile, resolved json.RawMessage) string 
 	return string(body)
 }
 
+func TestCharactersAPISpecs(t *testing.T) {
+	api := newAuthedAPI(t)
+
+	rec := doRequest(t, api.mux, http.MethodGet, "/api/specs", "", "", "")
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("unauthenticated specs status = %d, want 401", rec.Code)
+	}
+	if code := decodeError(t, rec); code != "not_authenticated" {
+		t.Errorf("unauthenticated specs error = %q, want not_authenticated", code)
+	}
+
+	rec = doRequest(t, api.mux, http.MethodGet, "/api/specs", "", api.tokenA, "")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("specs status = %d, want 200; body=%s", rec.Code, rec.Body.String())
+	}
+	if cc := rec.Header().Get("Cache-Control"); cc != "no-store" {
+		t.Errorf("specs Cache-Control = %q, want no-store", cc)
+	}
+	var resp struct {
+		Specs []struct {
+			Spec      int32  `json:"spec"`
+			SpecName  string `json:"specName"`
+			Directory string `json:"directory"`
+			Class     int32  `json:"class"`
+			ClassName string `json:"className"`
+		} `json:"specs"`
+	}
+	decodeJSONBody(t, rec, &resp)
+
+	catalog := mustLoadCatalog(t)
+	if len(resp.Specs) != len(catalog.Specs) {
+		t.Fatalf("specs count = %d, want %d", len(resp.Specs), len(catalog.Specs))
+	}
+	prevSpec := int32(-1)
+	foundRet := false
+	for _, got := range resp.Specs {
+		if got.Spec <= prevSpec {
+			t.Errorf("specs not strictly sorted by spec: %d after %d", got.Spec, prevSpec)
+		}
+		prevSpec = got.Spec
+		def, err := catalog.ForSpec(got.Spec)
+		if err != nil {
+			t.Fatalf("catalog.ForSpec(%d): %v", got.Spec, err)
+		}
+		wantClassName := strings.TrimPrefix(proto.Class_name[def.Class], "Class")
+		if got.SpecName != def.SpecName {
+			t.Errorf("spec %d specName = %q, want %q", got.Spec, got.SpecName, def.SpecName)
+		}
+		if got.Directory != def.Directory {
+			t.Errorf("spec %d directory = %q, want %q", got.Spec, got.Directory, def.Directory)
+		}
+		if got.Class != def.Class {
+			t.Errorf("spec %d class = %d, want %d", got.Spec, got.Class, def.Class)
+		}
+		if got.ClassName != wantClassName {
+			t.Errorf("spec %d className = %q, want %q", got.Spec, got.ClassName, wantClassName)
+		}
+		if got.Spec == int32(proto.Spec_SpecRetributionPaladin) {
+			foundRet = true
+			if got.Directory != "retribution_paladin" || got.ClassName != "Paladin" {
+				t.Errorf("retribution paladin entry = %+v", got)
+			}
+		}
+	}
+	if !foundRet {
+		t.Errorf("specs response missing retribution paladin spec")
+	}
+}
+
 func TestCharactersAPIRequiresAuthAndCSRF(t *testing.T) {
 	api := newAuthedAPI(t)
 
