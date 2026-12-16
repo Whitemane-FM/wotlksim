@@ -115,24 +115,73 @@ function defineGlobal(name, value) {
 	}
 }
 
-function installBrowserGlobals() {
-	const storage = {
-		_store: new Map(),
+function makeStorage() {
+	const store = new Map();
+	return {
 		get length() {
-			return this._store.size;
+			return store.size;
 		},
-		key: i => Array.from(this._store.keys())[i] ?? null,
-		getItem: key => (this._store.has(String(key)) ? this._store.get(String(key)) : null),
-		setItem: (key, value) => {
-			this._store.set(String(key), String(value));
+		key(i) {
+			return Array.from(store.keys())[i] ?? null;
 		},
-		removeItem: key => {
-			this._store.delete(String(key));
+		getItem(key) {
+			const k = String(key);
+			return store.has(k) ? store.get(k) : null;
 		},
-		clear: () => {
-			this._store.clear();
+		setItem(key, value) {
+			store.set(String(key), String(value));
+		},
+		removeItem(key) {
+			store.delete(String(key));
+		},
+		clear() {
+			store.clear();
 		},
 	};
+}
+
+function installFetchStub() {
+	const originalFetch = globalThis.fetch;
+	const dbPrefix = '/wotlksim/assets/database/';
+	const loadLocalDb = url => {
+		const normalized = String(url);
+		if (!normalized.startsWith(dbPrefix)) {
+			return null;
+		}
+		const rel = normalized.slice(dbPrefix.length);
+		const filePath = path.join(repoRoot, 'assets', 'database', rel);
+		if (!fs.existsSync(filePath)) {
+			throw new Error(`Database asset not found: ${filePath} (requested "${normalized}")`);
+		}
+		return { rel, filePath };
+	};
+	defineGlobal('fetch', async (input, init) => {
+		const url = typeof input === 'string' ? input : input && input.url ? input.url : String(input);
+		const local = loadLocalDb(url);
+		if (local) {
+			if (local.rel.endsWith('.json')) {
+				const body = fs.readFileSync(local.filePath, 'utf8');
+				return new Response(body, {
+					status: 200,
+					headers: { 'content-type': 'application/json' },
+				});
+			}
+			const body = fs.readFileSync(local.filePath);
+			return new Response(body, {
+				status: 200,
+				headers: { 'content-type': 'application/octet-stream' },
+			});
+		}
+		if (!originalFetch) {
+			throw new Error(`Unexpected fetch during spec defaults generation: ${url}`);
+		}
+		return originalFetch(input, init);
+	});
+}
+
+function installBrowserGlobals() {
+	const localStorageStub = makeStorage();
+	const sessionStorageStub = makeStorage();
 
 	const location = {
 		protocol: 'https:',
@@ -195,8 +244,8 @@ function installBrowserGlobals() {
 	const windowStub = {
 		location,
 		document,
-		localStorage: storage,
-		sessionStorage: storage,
+		localStorage: localStorageStub,
+		sessionStorage: sessionStorageStub,
 		navigator,
 		matchMedia: query => ({
 			matches: false,
@@ -231,8 +280,8 @@ function installBrowserGlobals() {
 	defineGlobal('self', windowStub);
 	defineGlobal('location', location);
 	defineGlobal('document', document);
-	defineGlobal('localStorage', storage);
-	defineGlobal('sessionStorage', storage);
+	defineGlobal('localStorage', localStorageStub);
+	defineGlobal('sessionStorage', sessionStorageStub);
 	defineGlobal('navigator', navigator);
 	defineGlobal('matchMedia', windowStub.matchMedia);
 	defineGlobal('addEventListener', noop);
@@ -400,6 +449,7 @@ function convertGlyphs(record) {
 
 async function main() {
 	installBrowserGlobals();
+	installFetchStub();
 
 	const server = await createServer({
 		root: uiRoot,
@@ -420,13 +470,14 @@ async function main() {
 		const playerModule = await server.ssrLoadModule('/core/player.ts');
 		const factory = await server.ssrLoadModule('/core/talents/factory.ts');
 		const constants = await server.ssrLoadModule('/core/constants/other.ts');
+		const databaseModule = await server.ssrLoadModule('/core/proto_utils/database.ts');
+		const { Database } = databaseModule;
 
 		const {
 			Class,
 			Cooldowns,
 			Debuffs,
 			Glyphs,
-			HandType,
 			HealingModel,
 			PartyBuffs,
 			Profession,
@@ -572,7 +623,18 @@ async function main() {
 			}
 
 			if (typeof cfg.autoRotation === 'function') {
+				if (!defaults.gear || !defaults.gear.items) {
+					throw new Error(`Spec ${reg.directory}: missing default gear required for autoRotation`);
+				}
+				const db = await Database.loadLeftoversIfNecessary(defaults.gear);
+				const gear = db.lookupEquipmentSpec(defaults.gear);
+				for (const itemSpec of defaults.gear.items) {
+					if (itemSpec.id && !db.lookupItemSpec(itemSpec)) {
+						throw new Error(`Spec ${reg.directory}: default gear item ${itemSpec.id} missing from database`);
+					}
+				}
 				const autoPlayer = new PlayerUI(specValue, {
+					db,
 					encounter: { targets: [{}] },
 				});
 				autoPlayer.setRace(0, specToEligibleRaces[specValue][0]);
@@ -581,13 +643,7 @@ async function main() {
 				autoPlayer.setSpecOptions(0, defaults.specOptions);
 				autoPlayer.setConsumes(0, defaults.consumes);
 				autoPlayer.setBuffs(0, defaults.individualBuffs);
-				// Default gear is not resolved through the item database here; avoid
-				// failing autoRotation branches that only inspect the main-hand item.
-				const originalGetEquippedItem = autoPlayer.getEquippedItem.bind(autoPlayer);
-				autoPlayer.getEquippedItem = slot => {
-					const equipped = originalGetEquippedItem(slot);
-					return equipped || { item: { id: 0, handType: HandType.HandTypeTwoHand } };
-				};
+				autoPlayer.setGear(0, gear);
 
 				const autoRotation = cfg.autoRotation(autoPlayer);
 				if (autoRotation) {
