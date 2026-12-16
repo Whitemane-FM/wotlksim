@@ -40,3 +40,6 @@ __pycache__/
 
 # local server data
 /data/
+
+# local secrets (copy of .env.example)
+.env
