@@ -1,8 +1,14 @@
 package main
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
 	"reflect"
+	"strings"
 	"testing"
+	"time"
+	"unicode/utf8"
 
 	"github.com/bwmarrin/discordgo"
 )
@@ -90,6 +96,106 @@ func optionMap(opts []*discordgo.ApplicationCommandOption) map[string]*discordgo
 		m[opt.Name] = opt
 	}
 	return m
+}
+
+func TestClampDiscordContent(t *testing.T) {
+	t.Run("short unchanged", func(t *testing.T) {
+		if got := clampDiscordContent("hello"); got != "hello" {
+			t.Fatalf("clampDiscordContent() = %q, want %q", got, "hello")
+		}
+	})
+	t.Run("exact limit unchanged", func(t *testing.T) {
+		in := strings.Repeat("a", maxDiscordMessageRunes)
+		if got := clampDiscordContent(in); got != in {
+			t.Fatalf("clampDiscordContent() modified content at exact limit (len=%d)", utf8.RuneCountInString(got))
+		}
+	})
+	t.Run("long ASCII clamped", func(t *testing.T) {
+		in := strings.Repeat("a", maxDiscordMessageRunes+500)
+		got := clampDiscordContent(in)
+		if n := utf8.RuneCountInString(got); n != maxDiscordMessageRunes {
+			t.Fatalf("clamped rune count = %d, want %d", n, maxDiscordMessageRunes)
+		}
+		if !strings.HasSuffix(got, discordTruncationSuffix) {
+			t.Fatalf("clamped content missing truncation suffix")
+		}
+		if !utf8.ValidString(got) {
+			t.Fatalf("clamped content is not valid UTF-8")
+		}
+	})
+	t.Run("multibyte runes not split", func(t *testing.T) {
+		const prefix = "Zażółć gęślą jaźń "
+		in := strings.Repeat(prefix, 300)
+		got := clampDiscordContent(in)
+		if n := utf8.RuneCountInString(got); n != maxDiscordMessageRunes {
+			t.Fatalf("clamped rune count = %d, want %d", n, maxDiscordMessageRunes)
+		}
+		if !utf8.ValidString(got) {
+			t.Fatalf("clamped content is not valid UTF-8")
+		}
+		wantPrefix := string([]rune(in)[:maxDiscordMessageRunes-utf8.RuneCountInString(discordTruncationSuffix)])
+		if !strings.HasPrefix(got, wantPrefix) || !strings.HasSuffix(got, discordTruncationSuffix) {
+			t.Fatalf("clamped content did not preserve rune prefix and suffix")
+		}
+	})
+}
+
+func TestAttachmentTooLargeMessage(t *testing.T) {
+	withURL := attachmentTooLargeMessage("https://sim.example.com/")
+	if !strings.Contains(withURL, "https://sim.example.com/wotlksim/characters/") {
+		t.Fatalf("message = %q, want characters URL", withURL)
+	}
+	withoutURL := attachmentTooLargeMessage("")
+	if !strings.Contains(withoutURL, "web page") {
+		t.Fatalf("message = %q, want generic web page hint", withoutURL)
+	}
+}
+
+func TestApplyDiscordAttachmentTooLarge(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write(make([]byte, maxBotAttachmentBytes+1))
+	}))
+	defer srv.Close()
+
+	data := discordgo.ApplicationCommandInteractionData{
+		Options: []*discordgo.ApplicationCommandInteractionDataOption{{
+			Name:  "file",
+			Type:  discordgo.ApplicationCommandOptionAttachment,
+			Value: "att-1",
+		}},
+		Resolved: &discordgo.ApplicationCommandInteractionDataResolved{
+			Attachments: map[string]*discordgo.MessageAttachment{
+				"att-1": {ID: "att-1", URL: srv.URL},
+			},
+		},
+	}
+	cmd := BotCommand{Name: "character import", Options: map[string]string{}}
+	err := applyDiscordAttachment(context.Background(), &cmd, data, "https://sim.example.com/")
+	if err == nil {
+		t.Fatal("expected too-large error")
+	}
+	if !strings.Contains(err.Error(), "https://sim.example.com/wotlksim/characters/") {
+		t.Fatalf("error = %q, want characters URL", err.Error())
+	}
+}
+
+func TestDownloadDiscordAttachmentHonorsContext(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		<-r.Context().Done()
+	}))
+	defer srv.Close()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
+	defer cancel()
+
+	start := time.Now()
+	_, err := downloadDiscordAttachment(ctx, srv.URL)
+	if err == nil {
+		t.Fatal("expected context deadline error")
+	}
+	if elapsed := time.Since(start); elapsed > 3*time.Second {
+		t.Fatalf("download blocked for %v after context deadline", elapsed)
+	}
 }
 
 func TestResolveBotCommand(t *testing.T) {

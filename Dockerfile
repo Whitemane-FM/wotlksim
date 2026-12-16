@@ -16,7 +16,7 @@ RUN curl -fsSL https://github.com/protocolbuffers/protobuf/releases/download/v25
     && chmod +x /usr/local/bin/protoc \
     && rm /tmp/protoc.zip
 
-RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.6
 
 WORKDIR /src
 COPY . .

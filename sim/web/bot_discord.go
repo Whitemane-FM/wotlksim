@@ -7,16 +7,23 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/bwmarrin/discordgo"
 )
 
 const (
-	maxBotAttachmentBytes  = 1 << 20 // 1 MiB
-	botCommandTimeout      = 5 * time.Minute
-	botAutocompleteTimeout = 5 * time.Second
+	maxBotAttachmentBytes        = 1 << 20 // 1 MiB
+	botAttachmentDownloadTimeout = 30 * time.Second
+	botCommandTimeout            = 5 * time.Minute
+	botAutocompleteTimeout       = 5 * time.Second
+	maxDiscordMessageRunes       = 2000
+	discordTruncationSuffix      = "\n… (truncated)"
 )
+
+var errBotAttachmentTooLarge = errors.New("attachment is too large")
 
 // buildBotCommands returns the guild slash commands exposed by the bot.
 func buildBotCommands() []*discordgo.ApplicationCommand {
@@ -245,7 +252,7 @@ func handleDiscordApplicationCommand(s *discordgo.Session, i *discordgo.Interact
 		cmd.GuildID = interaction.GuildID
 		cmd.DiscordUserID = userID
 
-		if err := applyDiscordAttachment(&cmd, data); err != nil {
+		if err := applyDiscordAttachment(ctx, &cmd, data, attachmentPublicURL(bot, cfg)); err != nil {
 			sendDiscordFollowupError(s, interaction, err)
 			return
 		}
@@ -257,7 +264,7 @@ func handleDiscordApplicationCommand(s *discordgo.Session, i *discordgo.Interact
 		}
 
 		_, err = s.FollowupMessageCreate(interaction, true, &discordgo.WebhookParams{
-			Content: resp.Content,
+			Content: clampDiscordContent(resp.Content),
 			Embeds:  mapBotEmbeds(resp.Embeds),
 		})
 		if err != nil {
@@ -268,13 +275,42 @@ func handleDiscordApplicationCommand(s *discordgo.Session, i *discordgo.Interact
 
 func sendDiscordFollowupError(s *discordgo.Session, interaction *discordgo.Interaction, err error) {
 	if _, followupErr := s.FollowupMessageCreate(interaction, true, &discordgo.WebhookParams{
-		Content: "Błąd: " + err.Error(),
+		Content: clampDiscordContent("Błąd: " + err.Error()),
 	}); followupErr != nil {
 		log.Printf("Discord error followup failed: %v", followupErr)
 	}
 }
 
-func applyDiscordAttachment(cmd *BotCommand, data discordgo.ApplicationCommandInteractionData) error {
+// clampDiscordContent truncates content to Discord's 2000-rune message limit
+// without splitting a multi-byte UTF-8 sequence.
+func clampDiscordContent(content string) string {
+	if utf8.RuneCountInString(content) <= maxDiscordMessageRunes {
+		return content
+	}
+	limit := maxDiscordMessageRunes - utf8.RuneCountInString(discordTruncationSuffix)
+	runes := []rune(content)
+	return string(runes[:limit]) + discordTruncationSuffix
+}
+
+// attachmentPublicURL returns the configured public URL, preferring the
+// BotService config when available.
+func attachmentPublicURL(bot *BotService, cfg Config) string {
+	if bot != nil && bot.cfg.PublicURL != "" {
+		return strings.TrimRight(bot.cfg.PublicURL, "/")
+	}
+	return strings.TrimRight(cfg.PublicURL, "/")
+}
+
+func attachmentTooLargeMessage(publicURL string) string {
+	msg := fmt.Sprintf("attachment is too large (limit %d bytes)", maxBotAttachmentBytes)
+	publicURL = strings.TrimRight(publicURL, "/")
+	if publicURL == "" {
+		return msg + "; import via the web page instead"
+	}
+	return msg + "; import via the web page instead: " + publicURL + "/wotlksim/characters/"
+}
+
+func applyDiscordAttachment(ctx context.Context, cmd *BotCommand, data discordgo.ApplicationCommandInteractionData, publicURL string) error {
 	fileOpt := findOptionByName(data.Options, "file")
 	if fileOpt == nil {
 		return nil
@@ -291,16 +327,26 @@ func applyDiscordAttachment(cmd *BotCommand, data discordgo.ApplicationCommandIn
 		return errors.New("attachment not found")
 	}
 
-	content, err := downloadDiscordAttachment(attachment.URL)
+	content, err := downloadDiscordAttachment(ctx, attachment.URL)
 	if err != nil {
+		if errors.Is(err, errBotAttachmentTooLarge) {
+			return errors.New(attachmentTooLargeMessage(publicURL))
+		}
 		return err
 	}
 	cmd.Options["attachment"] = content
 	return nil
 }
 
-func downloadDiscordAttachment(url string) (string, error) {
-	resp, err := http.Get(url)
+func downloadDiscordAttachment(ctx context.Context, url string) (string, error) {
+	downloadCtx, cancel := context.WithTimeout(ctx, botAttachmentDownloadTimeout)
+	defer cancel()
+
+	req, err := http.NewRequestWithContext(downloadCtx, http.MethodGet, url, nil)
+	if err != nil {
+		return "", fmt.Errorf("download attachment: %w", err)
+	}
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return "", fmt.Errorf("download attachment: %w", err)
 	}
@@ -315,7 +361,7 @@ func downloadDiscordAttachment(url string) (string, error) {
 		return "", fmt.Errorf("download attachment: %w", err)
 	}
 	if len(data) > maxBotAttachmentBytes {
-		return "", fmt.Errorf("attachment is too large (limit %d bytes)", maxBotAttachmentBytes)
+		return "", errBotAttachmentTooLarge
 	}
 	return string(data), nil
 }
