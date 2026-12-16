@@ -424,10 +424,22 @@ export abstract class IndividualSimUI<SpecType extends Spec> extends SimUI {
 			return;
 		}
 
+		let settings: IndividualSimSettings;
+		try {
+			if (detail.profile == null) {
+				throw new Error('missing profile');
+			}
+			settings = IndividualSimSettings.fromJson(detail.profile);
+		} catch (e) {
+			console.warn('Failed to parse character profile: ' + e);
+			alert('Nie udało się wczytać postaci');
+			window.location.href = '/wotlksim/characters/';
+			return;
+		}
+
 		const initEventID = TypedEvent.nextEventID();
 		TypedEvent.freezeAllAndDo(() => {
 			this.applyDefaults(initEventID);
-			const settings = IndividualSimSettings.fromJson(detail!.profile);
 			this.fromProto(initEventID, settings);
 			this.player.setName(initEventID, detail!.name);
 		});
