@@ -139,6 +139,24 @@ func TestServiceImportCreatesThenUpdates(t *testing.T) {
 		t.Errorf("UpdatedAt %v before CreatedAt %v", updated.UpdatedAt, c.CreatedAt)
 	}
 
+	lowerCasedAddon := strings.Replace(updatedAddon, `"name": "Survikrowa"`, `"name": "survikrowa"`, 1)
+	if lowerCasedAddon == updatedAddon {
+		t.Fatal("lowercase name replacement failed")
+	}
+	third, err := svc.ImportAddon(ctx, "discord-1", lowerCasedAddon)
+	if err != nil {
+		t.Fatalf("ImportAddon lowercase: %v", err)
+	}
+	if third.Created {
+		t.Fatal("lowercase re-import: Created = true, want false")
+	}
+	if third.Character.ID != c.ID {
+		t.Errorf("lowercase re-import ID = %q, want %q", third.Character.ID, c.ID)
+	}
+	if third.Character.Name != "Survikrowa" {
+		t.Errorf("lowercase re-import Name = %q, want preserved %q", third.Character.Name, "Survikrowa")
+	}
+
 	chars, err := svc.List(ctx, "discord-1")
 	if err != nil {
 		t.Fatalf("List: %v", err)

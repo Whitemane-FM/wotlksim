@@ -243,7 +243,7 @@ func (s *Store) ListCharacters(ctx context.Context, ownerDiscordID string) ([]Ch
 	}
 	defer rows.Close()
 
-	var chars []Character
+	chars := make([]Character, 0)
 	for rows.Next() {
 		c, err := scanCharacter(rows)
 		if err != nil {

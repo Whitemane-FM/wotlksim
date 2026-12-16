@@ -70,6 +70,16 @@ func TestBuildProfileFromAddonRetPaladin(t *testing.T) {
 	}
 	for i, want := range parsed.Equipment.Items {
 		got := player.Equipment.Items[i]
+		if want == nil {
+			if got != nil {
+				t.Errorf("Player.Equipment.Items[%d] = %v, want nil", i, got)
+			}
+			continue
+		}
+		if got == nil {
+			t.Errorf("Player.Equipment.Items[%d] = nil, want %v", i, want)
+			continue
+		}
 		if got.Id != want.Id || got.Enchant != want.Enchant || len(got.Gems) != len(want.Gems) {
 			t.Errorf("Player.Equipment.Items[%d] = %v, want %v", i, got, want)
 			continue

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"path/filepath"
 	"testing"
@@ -180,6 +181,32 @@ func TestStoreCharacterOwnershipAndDefaults(t *testing.T) {
 	}
 	if user.DefaultCharacterID != first.ID {
 		t.Fatalf("expected default character id %q, got %q", first.ID, user.DefaultCharacterID)
+	}
+}
+
+func TestStoreListCharactersEmptySerializesAsArray(t *testing.T) {
+	ctx := context.Background()
+	s := openTestStore(t)
+
+	if _, err := s.UpsertUser(ctx, "user-a", "alice", ""); err != nil {
+		t.Fatalf("UpsertUser: %v", err)
+	}
+	chars, err := s.ListCharacters(ctx, "user-a")
+	if err != nil {
+		t.Fatalf("ListCharacters: %v", err)
+	}
+	if chars == nil {
+		t.Fatal("ListCharacters returned nil slice, want empty non-nil slice")
+	}
+	if len(chars) != 0 {
+		t.Fatalf("len(ListCharacters) = %d, want 0", len(chars))
+	}
+	data, err := json.Marshal(chars)
+	if err != nil {
+		t.Fatalf("json.Marshal: %v", err)
+	}
+	if string(data) != "[]" {
+		t.Errorf("empty character list JSON = %s, want []", data)
 	}
 }
 

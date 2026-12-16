@@ -1,6 +1,7 @@
 package main
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/wowsims/wotlk/sim/core"
@@ -142,6 +143,20 @@ func TestResolveRotationTable(t *testing.T) {
 	}
 }
 
+func TestResolveRotationRejectsMissingDefaults(t *testing.T) {
+	if _, err := ResolveRotation(nil, nil); err == nil {
+		t.Fatal("ResolveRotation(nil) succeeded, want error")
+	}
+
+	_, err := ResolveRotation(&SpecDefaults{}, &proto.IndividualSimSettings{Player: &proto.Player{}})
+	if err == nil {
+		t.Fatal("ResolveRotation with empty directory succeeded, want error")
+	}
+	if !strings.Contains(err.Error(), "directory") || !strings.Contains(err.Error(), "empty") {
+		t.Errorf("ResolveRotation empty directory error = %q, want clear empty-directory message", err.Error())
+	}
+}
+
 func TestResolveRotationBranches(t *testing.T) {
 	if !core.WITH_DB {
 		t.Skip("requires with_db build tag")
@@ -228,10 +243,10 @@ func TestResolveRotationEnhancementShamanBranches(t *testing.T) {
 	}
 
 	tests := []struct {
-		name       string
-		equipment  map[int]int32
-		imbue      proto.ShamanImbue
-		want       string
+		name      string
+		equipment map[int]int32
+		imbue     proto.ShamanImbue
+		want      string
 	}{
 		{
 			name: "t9 four piece",

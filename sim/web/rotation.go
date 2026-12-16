@@ -13,6 +13,9 @@ func ResolveRotation(def *SpecDefaults, profile *proto.IndividualSimSettings) (*
 	if def == nil {
 		return nil, fmt.Errorf("spec defaults are nil")
 	}
+	if def.Directory == "" {
+		return nil, fmt.Errorf("spec defaults directory is empty")
+	}
 	if profile == nil || profile.Player == nil {
 		return nil, fmt.Errorf("profile player is nil")
 	}

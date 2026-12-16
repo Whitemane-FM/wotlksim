@@ -84,8 +84,8 @@ func TestParseAddonExportRetPaladin(t *testing.T) {
 		t.Fatal("Equipment is nil")
 	}
 	items := parsed.Equipment.Items
-	if len(items) != 3 {
-		t.Fatalf("len(Equipment.Items) = %d, want 3 (null entry should be skipped)", len(items))
+	if len(items) != 4 {
+		t.Fatalf("len(Equipment.Items) = %d, want 4 (null entry should stay at its slot index)", len(items))
 	}
 	if items[0].Id != 40516 || items[0].Enchant != 3820 {
 		t.Errorf("items[0] = {Id:%d Enchant:%d}, want {Id:40516 Enchant:3820}", items[0].Id, items[0].Enchant)
@@ -93,17 +93,87 @@ func TestParseAddonExportRetPaladin(t *testing.T) {
 	if got := items[0].Gems; len(got) != 2 || got[0] != 41285 || got[1] != 40027 {
 		t.Errorf("items[0].Gems = %v, want [41285 40027]", got)
 	}
-	if items[1].Id != 40324 || items[1].Enchant != 0 {
-		t.Errorf("items[1] = {Id:%d Enchant:%d}, want {Id:40324 Enchant:0}", items[1].Id, items[1].Enchant)
+	if items[1] != nil {
+		t.Errorf("items[1] = %+v, want nil for empty slot", items[1])
 	}
-	if got := items[1].Gems; len(got) != 2 || got[0] != 42144 || got[1] != 0 {
-		t.Errorf("items[1].Gems = %v, want [42144 0]", got)
+	if items[2].Id != 40324 || items[2].Enchant != 0 {
+		t.Errorf("items[2] = {Id:%d Enchant:%d}, want {Id:40324 Enchant:0}", items[2].Id, items[2].Enchant)
 	}
-	if items[2].Id != 40267 || items[2].Enchant != 0 {
-		t.Errorf("items[2] = {Id:%d Enchant:%d}, want {Id:40267 Enchant:0}", items[2].Id, items[2].Enchant)
+	if got := items[2].Gems; len(got) != 2 || got[0] != 42144 || got[1] != 0 {
+		t.Errorf("items[2].Gems = %v, want [42144 0]", got)
 	}
-	if items[2].Gems != nil {
-		t.Errorf("items[2].Gems = %v, want nil", items[2].Gems)
+	if items[3].Id != 40267 || items[3].Enchant != 0 {
+		t.Errorf("items[3] = {Id:%d Enchant:%d}, want {Id:40267 Enchant:0}", items[3].Id, items[3].Enchant)
+	}
+	if items[3].Gems != nil {
+		t.Errorf("items[3].Gems = %v, want nil", items[3].Gems)
+	}
+}
+
+func TestParseAddonExportPreservesEquipmentSlotIndices(t *testing.T) {
+	catalog := mustLoadCatalog(t)
+
+	fullGearAddon := `{
+		"name": "Slotpal",
+		"realm": "Whitemane",
+		"race": "Blood Elf",
+		"class": "paladin",
+		"talents": "050501-05-05232051203331302133231331",
+		"glyphs": {"major": [], "minor": []},
+		"professions": [],
+		"gear": {
+			"items": [
+				{"id": 1000},
+				null,
+				{"id": 1002},
+				null,
+				{"id": 1004},
+				{"id": 1005},
+				{"id": 1006},
+				{"id": 1007},
+				{"id": 1008},
+				{"id": 1009},
+				{"id": 1010},
+				{"id": 1011},
+				{"id": 1012},
+				{"id": 1013},
+				{"id": 40384},
+				null,
+				{"id": 1016}
+			]
+		}
+	}`
+
+	parsed, err := ParseAddonExport(fullGearAddon, catalog)
+	if err != nil {
+		t.Fatalf("ParseAddonExport: %v", err)
+	}
+	items := parsed.Equipment.Items
+	if len(items) != 17 {
+		t.Fatalf("len(Equipment.Items) = %d, want 17", len(items))
+	}
+	for _, emptySlot := range []int{1, 3, 15} {
+		if items[emptySlot] != nil {
+			t.Errorf("items[%d] = %+v, want nil for empty slot", emptySlot, items[emptySlot])
+		}
+	}
+	wantBySlot := map[int]int32{
+		0:  1000,
+		2:  1002,
+		4:  1004,
+		13: 1013,
+		14: 40384, // ItemSlotMainHand
+		16: 1016,  // ItemSlotRanged
+	}
+	for slot, wantID := range wantBySlot {
+		if items[slot] == nil || items[slot].Id != wantID {
+			t.Errorf("items[%d] = %+v, want Id %d", slot, items[slot], wantID)
+		}
+	}
+
+	player := &proto.Player{Equipment: parsed.Equipment}
+	if got := mainHandItemID(player); got != 40384 {
+		t.Errorf("mainHandItemID = %d, want 40384", got)
 	}
 }
 

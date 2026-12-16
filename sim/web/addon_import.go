@@ -210,16 +210,18 @@ func lookupGlyphID(name string, defs []GlyphDef) (int32, error) {
 }
 
 func buildEquipmentItems(items []*AddonGearItem) []*proto.ItemSpec {
-	var result []*proto.ItemSpec
-	for _, item := range items {
+	// ItemSpec.Items is indexed by proto.ItemSlot, so nil entries must stay in
+	// place rather than being compacted.
+	result := make([]*proto.ItemSpec, len(items))
+	for i, item := range items {
 		if item == nil {
 			continue
 		}
-		result = append(result, &proto.ItemSpec{
+		result[i] = &proto.ItemSpec{
 			Id:      item.Id,
 			Enchant: item.Enchant,
 			Gems:    item.Gems,
-		})
+		}
 	}
 	return result
 }

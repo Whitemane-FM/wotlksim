@@ -136,12 +136,18 @@ func RunQuickSimRequest(ctx context.Context, req *proto.RaidSimRequest, onProgre
 	if ctx == nil {
 		ctx = context.Background()
 	}
-	reporter := make(chan *proto.ProgressMetrics)
+	reporter := make(chan *proto.ProgressMetrics, 10)
 	go core.RunRaidSimAsync(req, reporter)
 
 	for {
 		select {
 		case <-ctx.Done():
+			// Keep draining so the core goroutine can finish and close the
+			// reporter instead of blocking forever on a send.
+			go func() {
+				for range reporter {
+				}
+			}()
 			return nil, ctx.Err()
 		case metrics, ok := <-reporter:
 			if !ok {
@@ -164,12 +170,18 @@ func RunStatWeightsRequest(ctx context.Context, req *proto.StatWeightsRequest, o
 	if ctx == nil {
 		ctx = context.Background()
 	}
-	reporter := make(chan *proto.ProgressMetrics)
+	reporter := make(chan *proto.ProgressMetrics, 10)
 	go core.StatWeightsAsync(req, reporter)
 
 	for {
 		select {
 		case <-ctx.Done():
+			// Keep draining so the core goroutine can finish and close the
+			// reporter instead of blocking forever on a send.
+			go func() {
+				for range reporter {
+				}
+			}()
 			return nil, ctx.Err()
 		case metrics, ok := <-reporter:
 			if !ok {
